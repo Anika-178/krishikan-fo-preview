@@ -1,11 +1,11 @@
-<!doctype html><html lang="en" ng-app="kkAdmin"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Krishikan | Admin &amp; Field Officer</title><link rel="stylesheet" href="../shared/krishikan-ui.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="screens.css"><link rel="stylesheet" href="access.css?v=04b26b9"><link rel="stylesheet" href="field.css"></head>
+<!doctype html><html lang="en" ng-app="kkAdmin"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Krishikan | Admin &amp; Field Officer</title><link rel="stylesheet" href="../shared/krishikan-ui.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="screens.css"><link rel="stylesheet" href="access.css?v=fo-brand-1"><link rel="stylesheet" href="field.css?v=fo-ui-1"></head>
 <body class="admin-figma" ng-controller="Admin as v" ng-init="a=v.access" ng-cloak>
 <main class="gate" ng-if="!a.signed">
  <div class="story" role="img" aria-label="Krishikan. Every field has a story."></div>
  <div class="gate-side">
   <div class="gate-tools"><button ng-click="a.help=!a.help" aria-expanded="{{!!a.help}}">Need help?</button><span>English</span></div>
   <section class="login-panel">
-   <div class="wordmark"><img src="assets/krishikan-mark.svg" alt=""><span class="wordmark-divider" aria-hidden="true"></span><div>KRISHIKAN<small>A Farmer First Company</small></div></div>
+   <div class="wordmark" role="img" aria-label="Krishikan · A Farmer First Company"><span class="brand-art"><img src="assets/imgImage4.png" alt=""></span><span class="wordmark-divider" aria-hidden="true"></span><span class="wordmark-copy">A Farmer First Company</span></div>
    <p ng-if="a.help" class="tip">Choose a demo role to fill the sample credentials. Sign out to switch roles. Recovery works in this tab only.</p>
    <b class="kicker">YOUR WORKSPACE AWAITS</b>
    <h1 tabindex="-1">{{a.stage==='login'?'Welcome back.':a.stage==='recover'?'Recover access.':'Verify your code.'}}</h1>

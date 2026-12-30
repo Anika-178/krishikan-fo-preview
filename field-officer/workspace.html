@@ -7,26 +7,35 @@
     </label>
   </script>
   <div class="fohead">
-    <strong><img src="../admin/assets/krishikan-mark.svg" width="40" height="40" alt=""><span class="brand-divider" aria-hidden="true"></span><span>KRISHIKAN</span></strong><small>DEMO · Local only</small
-    ><button ng-disabled="f.busy||f.pending" ng-click="f.logout()">
-      Sign out
-    </button>
+    <div class="fohead-brand" role="img" aria-label="Krishikan Field Officer Workspace">
+      <span class="fo-brand-image"><img src="../admin/assets/imgImage4.png" alt=""></span>
+      <span class="fo-head-divider" aria-hidden="true"></span>
+      <span class="fohead-brand-copy"><b>FIELD OFFICER</b><small>Prakasam · Andhra Pradesh</small></span>
+    </div>
+    <div class="fohead-session"><span class="fo-demo-label"><b>DEMO</b><small>Local only · Synthetic data</small></span><button class="kk-btn kk-secondary" ng-disabled="f.busy||f.pending" ng-click="f.logout()">Sign out</button></div>
   </div>
   <div class="fowrap">
-    <nav>
-      <button
-        ng-repeat="n in f.nav"
-        ng-class="{selected:f.k===n}"
-        ng-disabled="!f.ready||f.busy||f.pending"
-        ng-click="f.go(n)"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            ng-attr-d="{{['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z','M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M8 15L11 18L16 13','M5 3H19V21H5ZM9 8H15M9 12H15M9 16H13','M4 6H20M4 12H20M4 18H20'][$index]}}"
-          /></svg
-        >{{['Home','Crop Cycles','Field Ops','Reports','More'][$index]}}</button
-      ><button class="desktop" ng-click="f.go('farmers')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 11a3 3 0 1 0 0-6M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35"/></svg>Farmers</button
-      ><button class="desktop" ng-click="f.go('pop')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8c4-3 10-3 14 0M4 12c5-3 11-3 16 0M5 16c4-3 10-3 14 0M7 20c3-2 7-2 10 0"/></svg>View POP</button>
+    <nav class="fo-sidebar" aria-label="Field Officer navigation">
+      <div class="fo-sidebar-brand" role="img" aria-label="Krishikan Field Officer Workspace">
+        <span class="fo-brand-image"><img src="../admin/assets/imgImage4.png" alt=""></span>
+        <span>FIELD OFFICER WORKSPACE</span>
+      </div>
+      <div class="fo-nav-links">
+        <button
+          ng-repeat="n in f.nav"
+          ng-class="{selected:f.k===n}"
+          ng-disabled="!f.ready||f.busy||f.pending"
+          ng-click="f.go(n)"
+          ng-attr-aria-current="{{f.k===n?'page':undefined}}"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path ng-attr-d="{{['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z','M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M8 15L11 18L16 13','M5 3H19V21H5ZM9 8H15M9 12H15M9 16H13','M4 6H20M4 12H20M4 18H20'][$index]}}"/>
+          </svg>{{['Home','Crop Cycles','Field Ops','Reports','More'][$index]}}
+        </button>
+        <button class="desktop" ng-class="{selected:f.k==='farmers'}" ng-click="f.go('farmers')" ng-attr-aria-current="{{f.k==='farmers'?'page':undefined}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 11a3 3 0 1 0 0-6M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35"/></svg>Farmers</button>
+        <button class="desktop" ng-class="{selected:f.k==='pop'}" ng-click="f.go('pop')" ng-attr-aria-current="{{f.k==='pop'?'page':undefined}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8c4-3 10-3 14 0M4 12c5-3 11-3 16 0M5 16c4-3 10-3 14 0M7 20c3-2 7-2 10 0"/></svg>View POP</button>
+      </div>
+      <div class="fo-profile-card"><span class="fo-avatar" aria-hidden="true">FO</span><span><b>Demo Field Officer</b><small>Prakasam, Andhra Pradesh</small></span></div>
     </nav>
     <article ng-if="!f.ready">
       <p role="status">
@@ -36,111 +45,90 @@
       <button ng-if="f.loadError" ng-click="f.load()">Retry</button>
     </article>
     <main ng-if="f.ready" ng-repeat="view in [f.view] track by view">
-      <div class="row">
-        <button ng-if="f.item||f.edit||f.k!=='home'" ng-click="f.back()">
-          ‹ Back
-        </button>
-        <h1 tabindex="-1">{{f.title}}</h1>
+      <div class="fo-page-heading">
+        <div class="fo-title-line">
+          <button class="kk-btn kk-secondary" ng-if="f.item||f.edit||f.k!=='home'" ng-click="f.back()">‹ Back</button>
+          <h1 tabindex="-1">{{f.title}}</h1>
+        </div>
+        <p class="fo-page-subtitle">{{f.descriptions[f.k]}}</p>
       </div>
       <p class="success" role="status" ng-if="f.message">{{f.message}}</p>
-      <div ng-if="f.k==='home'||(f.list&&!f.item&&!f.edit)" class="banner">
-        <b>{{f.k==='home'?'Welcome, Demo Field Officer':f.titles[f.k]}}</b
-        ><span
-          >{{f.k==='home'?'Prakasam · Andhra Pradesh':'Manage field operations
-          and crop progress'}}</span
-        >
+      <div ng-if="f.k==='home'||(f.list&&!f.item&&!f.edit)" class="banner fo-module-banner">
+        <span class="fo-banner-kicker">{{f.k==='home'?'FIELD OPERATIONS':'FIELD OFFICER WORKSPACE'}}</span>
+        <div class="fo-banner-copy">
+          <h2>{{f.k==='home'?'Welcome, Demo Field Officer':f.titles[f.k]}}</h2>
+          <p>{{f.k==='home'?'Prakasam · Andhra Pradesh':f.descriptions[f.k]}}</p>
+        </div>
+        <button class="kk-btn kk-secondary fo-banner-action" ng-if="f.k==='home'" ng-click="f.go('visits','new')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 15l3 3 5-6"/></svg>Schedule a visit</button>
       </div>
-      <section ng-if="f.k==='home'">
-        <article>
-          <div class="row">
-            <input
-              type="search"
-              ng-model="f.searchText"
-              aria-label="Find crop cycles"
-              placeholder="Crop cycle, farmer or village"
-            /><button class="primary search-submit" ng-click="f.applySearch()">Search cycles</button>
+      <section class="fo-dashboard" ng-if="f.k==='home'">
+        <section class="fo-search-panel" aria-labelledby="foFindCycle">
+          <div class="fo-search-heading">
+            <div><span class="fo-eyebrow">QUICK FIND</span><h2 id="foFindCycle">Find a crop cycle</h2></div>
+            <p>Search assigned crops, farmers or villages.</p>
           </div>
-          <div class="row home-filters" role="group" aria-label="Filter crop cycles by status">
-            <button
-              ng-repeat="s in ['All','Active','Inactive']"
-              ng-class="{selected:(f.homeStatus||'')===(s==='All'?'':s)}"
-              ng-attr-aria-pressed="{{(f.homeStatus||'')===(s==='All'?'':s)}}"
-              ng-click="f.homeStatus=s==='All'?'':s;f.applySearch()"
-            >
-              {{s}}
-            </button>
+          <div class="fo-search-row">
+            <label class="fo-search-field"><span class="sr-only">Find crop cycles</span><input type="search" ng-model="f.searchText" aria-label="Find crop cycles" placeholder="Crop cycle, farmer or village" /></label>
+            <button class="kk-btn kk-primary search-submit" ng-click="f.applySearch()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Search cycles</button>
           </div>
-        </article>
-        <div class="metrics">
-          <button
-            ng-repeat="n in ['farmers','cycles','visits','reports']"
-            ng-click="f.metric(n)"
-          >
-            <span class="metric-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path ng-attr-d="{{['M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 11a3 3 0 1 0 0-6M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35','M4 6h16v15H4zM8 3v5m8-5v5M4 10h16M8 14h3m-3 4h7','M5 4h14v17H5zM8 8h8M8 12h8M8 16h5','M4 19V5m0 14h16M8 15l3-4 3 2 5-7M16 6h3v3'][$index]}}"/></svg><span>{{['Assigned farmers','Active cycles','Pending visits','Field reports'][$index]}}</span></span><b
-              >{{[f.db.farmers.length,f.active().length,f.next().length,f.db.reports.length][$index]}}</b
-            >
+          <div class="fo-home-filters" role="group" aria-label="Filter crop cycles by status">
+            <span>Status</span>
+            <button ng-repeat="s in ['All','Active','Inactive']" ng-class="{selected:(f.homeStatus||'')===(s==='All'?'':s)}" ng-attr-aria-pressed="{{(f.homeStatus||'')===(s==='All'?'':s)}}" ng-click="f.homeStatus=s==='All'?'':s;f.applySearch()">{{s}}</button>
+          </div>
+        </section>
+        <div class="fo-metrics metrics">
+          <button class="fo-metric-card" ng-repeat="n in ['farmers','cycles','visits','reports']" ng-class="'metric-'+n" ng-click="f.metric(n)">
+            <span class="fo-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path ng-attr-d="{{['M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 11a3 3 0 1 0 0-6M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35','M4 6h16v15H4zM8 3v5m8-5v5M4 10h16M8 14h3m-3 4h7','M5 4h14v17H5zM8 8h8M8 12h8M8 16h5','M4 19V5m0 14h16M8 15l3-4 3 2 5-7M16 6h3v3'][$index]}}"/></svg></span>
+            <span class="fo-metric-copy"><small>{{['Assigned farmers','Active crop cycles','Pending visits','Field reports'][$index]}}</small><b>{{[f.db.farmers.length,f.active().length,f.next().length,f.db.reports.length][$index]}}</b></span>
+            <span class="fo-metric-arrow" aria-hidden="true">↗</span>
           </button>
         </div>
-        <div class="grid">
-          <article>
-            <h2>Upcoming visits</h2>
-            <button
-              class="line"
-              ng-repeat="x in f.next() | limitTo:3"
-              ng-click="f.go('visits',x.id)"
-            >
-              {{f.label(x)}} <small>{{x.date}} · {{x.time}} ›</small>
+        <div class="fo-dashboard-grid">
+          <article class="fo-panel fo-visits-panel">
+            <header class="fo-panel-heading"><div><span class="fo-eyebrow">FIELD WORK</span><h2>Upcoming visits</h2></div><button class="fo-text-action" ng-click="f.go('visits')">View all <span aria-hidden="true">→</span></button></header>
+            <button class="fo-visit-row line" ng-repeat="x in f.next() | limitTo:3" ng-click="f.go('visits',x.id)">
+              <span class="fo-date-chip"><b>{{x.date|date:'dd'}}</b><small>{{x.date|date:'MMM'}}</small></span>
+              <span class="fo-row-copy"><b>{{f.label(x)}}</b><small>{{f.cycle(x).crop}} · {{x.time}} · {{x.notes}}</small></span>
+              <span class="fo-row-arrow" aria-hidden="true">→</span>
             </button>
-            <p ng-if="!f.next().length">No pending visits</p>
+            <div class="fo-empty-inline" ng-if="!f.next().length"><span class="fo-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg></span><span><b>No visits due</b><small>Create a schedule when you’re ready to plan a visit.</small></span></div>
           </article>
-          <article>
-            <h2>Field conditions</h2>
-            <h3>28°C · Partly cloudy</h3>
-            <div class="grid insights">
-              <span>Weather reports <b>12</b></span
-              ><span>Soil tests <b>8</b></span
-              ><span>Active villages <b>3</b></span
-              ><span>Tests pending <b>3</b></span
-              ><span>Weather alerts <b>2</b></span
-              ><span>Average <b>28°C</b></span>
-            </div>
-            <p>
-              Sample forecast · Afternoon showers possible. Review irrigation
-              plans during visits.
-            </p>
-            <button ng-click="f.go('pop')">View practices →</button>
+          <article class="fo-panel fo-cycles-panel">
+            <header class="fo-panel-heading"><div><span class="fo-eyebrow">CROP PROGRESS</span><h2>Active crop cycles</h2></div><button class="fo-text-action" ng-click="f.go('cycles')">View all <span aria-hidden="true">→</span></button></header>
+            <button class="fo-cycle-row" ng-repeat="x in f.active() | limitTo:3" ng-click="f.go('cycles',x.id)"><span class="fo-crop-thumb"><img ng-src="{{f.cropPhoto(x)}}" alt="" /></span><span class="fo-row-copy"><b>{{x.name}}</b><small>{{f.owner(x).name}} · {{x.farm}}</small></span><kk-status-badge label="{{x.status}}" tone="success"></kk-status-badge></button>
+            <div class="fo-empty-inline" ng-if="!f.active().length"><span class="fo-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21 17 7M6 18Q0 3 21 3Q22 23 6 18Z"/></svg></span><span><b>No active cycles</b><small>Start a cycle from a farmer profile.</small></span></div>
+          </article>
+          <article class="fo-panel fo-conditions-panel">
+            <header class="fo-panel-heading"><div><span class="fo-eyebrow">LOCAL DEMO</span><h2>Field conditions</h2></div><span class="fo-weather-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7Z"/><path d="M8 21l-1 2m6-2-1 2m6-2-1 2"/></svg></span></header>
+            <div class="fo-weather-current"><b>28°C</b><span>Partly cloudy</span><small>Sample forecast · not a live weather feed</small></div>
+            <div class="fo-condition-grid"><div><span>Weather reports</span><b>12</b></div><div><span>Soil tests</span><b>8</b></div><div><span>Active villages</span><b>3</b></div><div><span>Tests pending</span><b>3</b></div><div><span>Weather alerts</span><b>2</b></div><div><span>Average</span><b>28°C</b></div></div>
+            <button class="kk-btn kk-secondary fo-condition-action" ng-click="f.go('pop')">View practices →</button>
           </article>
         </div>
-        <article>
-          <h2>Quick actions</h2>
-          <div class="row">
-            <button class="primary" ng-click="f.go('visits','new')">
-              + New schedule</button
-            ><button ng-click="f.go('farmers','new')">Register farmer</button
-            ><button ng-click="f.go('reports','new')">Create report</button>
-          </div>
+        <article class="fo-dashboard-section">
+          <header class="fo-section-heading"><div><span class="fo-eyebrow">SHORTCUTS</span><h2>Quick actions</h2></div><p>Start a common field task.</p></header>
+          <div class="fo-action-grid"><button class="fo-action-card" ng-repeat="a in f.quickActions" ng-click="f.go(a.route,a.id)"><span class="fo-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path ng-attr-d="{{a.icon}}"/></svg></span><span><b>{{a.label}}</b><small>{{a.help}}</small></span><span class="fo-row-arrow" aria-hidden="true">→</span></button></div>
         </article>
-        <article>
-          <h2>Recent activity</h2>
-          <p ng-repeat="entry in f.db.log track by $index">{{entry}}</p>
-          <p>Visit completed · Ramesh Naik</p>
-        </article>
+        <section class="fo-dashboard-section fo-explore">
+          <header class="fo-section-heading"><div><span class="fo-eyebrow">YOUR FIELD TOOLS</span><h2>Explore Krishikan</h2></div><p>Open a workspace to continue your fieldwork.</p></header>
+          <div class="fo-explore-grid"><article class="fo-explore-card" ng-repeat="c in f.exploreCards"><img class="fo-explore-photo" ng-src="{{c.image}}" alt="" /><div class="fo-explore-copy"><span class="fo-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path ng-attr-d="{{c.icon}}"/></svg></span><h3>{{c.title}}</h3><p>{{c.description}}</p><button class="fo-card-open" ng-click="f.go(c.route,c.id)">Open workspace <span aria-hidden="true">→</span></button></div></article></div>
+        </section>
+        <section class="fo-dashboard-section fo-activity">
+          <header class="fo-section-heading"><div><span class="fo-eyebrow">RECENT</span><h2>Recent activity</h2></div></header>
+          <div class="fo-activity-list"><p ng-repeat="entry in f.db.log track by $index"><span class="fo-activity-dot" aria-hidden="true"></span>{{entry}}</p><p class="fo-empty-activity" ng-if="!f.db.log.length">Activity will appear here as you record visits, cycles and reports.</p></div>
+        </section>
       </section>
-      <article ng-if="f.k==='more'||f.k==='home'">
-        <h2>Navigation board</h2>
-        <button class="line" ng-repeat="n in f.links" ng-click="f.go(n)">
-          {{f.titles[n]}} <span>→</span></button
-        ><button class="line" ng-click="f.go('farmers','new')">
-          Register farmer <span>→</span>
-        </button>
-      </article>
-      <section ng-if="f.list&&!f.item&&!f.edit">
-        <article ng-if="f.k==='farmers'">
-          <h2>Farmer dashboard</h2>
+      <section class="fo-explore fo-more-explore" ng-if="f.k==='more'">
+        <header class="fo-section-heading"><div><span class="fo-eyebrow">FIELD OFFICER WORKSPACE</span><h2>Explore Krishikan</h2></div><p>Choose a module to continue your work.</p></header>
+        <div class="fo-explore-grid"><article class="fo-explore-card" ng-repeat="c in f.exploreCards"><img class="fo-explore-photo" ng-src="{{c.image}}" alt="" /><div class="fo-explore-copy"><span class="fo-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path ng-attr-d="{{c.icon}}"/></svg></span><h3>{{c.title}}</h3><p>{{c.description}}</p><button class="fo-card-open line" ng-click="f.go(c.route,c.id)">{{c.route==='farmers'&&!c.id?'Farmers →':c.id==='new'?'Register farmer →':f.titles[c.route]+' →'}}</button></div></article></div>
+      </section>
+      <section class="fo-list-screen" ng-if="f.list&&!f.item&&!f.edit">
+        <article class="fo-farmer-summary" ng-if="f.k==='farmers'">
+          <span class="fo-eyebrow">ASSIGNED FARMERS</span><h2>Farmer dashboard</h2>
           {{f.list.length}} registered · {{f.countActive()}} with active cycles
         </article>
-        <article ng-if="f.k==='pop'">
-          <h2>Crop details</h2>
+        <article class="fo-pop-selector" ng-if="f.k==='pop'">
+          <span class="fo-eyebrow">CROP GUIDANCE</span><h2>Crop details</h2>
           <label
             >Crop cycle<select
               ng-model="f.selection"
@@ -163,9 +151,9 @@
             </button>
           </div>
         </article>
-        <article>
-          <div class="row">
-            <h2 aria-live="polite">{{results.length||0}} {{f.titles[f.k]}}</h2>
+        <article class="fo-list-toolbar">
+          <div class="fo-list-heading">
+            <div><span class="fo-eyebrow">FIELD OPERATIONS</span><h2 aria-live="polite">{{results.length||0}} {{f.titles[f.k]}}</h2></div>
             <button
               class="primary"
               ng-if="f.k!=='pop'"
@@ -175,7 +163,11 @@
               schedule',reports:'Create report'})[f.k]}}
             </button>
           </div>
-          <div class="row">
+          <p class="fo-list-summary" ng-if="f.k==='farmers'">Profiles and farms assigned to your field team.</p>
+          <p class="fo-list-summary" ng-if="f.k==='cycles'">Season, crop and status for each linked farm.</p>
+          <p class="fo-list-summary" ng-if="f.k==='visits'">Upcoming and completed field work in one register.</p>
+          <p class="fo-list-summary" ng-if="f.k==='reports'">Crop observations, photographs and recommendations.</p>
+          <div class="fo-list-search-row">
             <input
               type="search"
               ng-model="f.q.search"
@@ -216,12 +208,16 @@
             </button>
           </div>
         </article>
-        <div class="grid">
-          <div
+        <div class="fo-record-grid">
+          <div class="fo-record-cell"
             ng-repeat="x in f.list | filter:f.visible | orderBy:f.sortKey:f.sort==='recent' as results"
             ng-if="$index>=f.page*10&&$index<(f.page+1)*10"
           >
-            <button class="record" ng-click="f.go(f.k,x.id)">
+            <button class="record fo-record-card" ng-click="f.go(f.k,x.id)">
+              <span class="fo-record-avatar" ng-if="f.k==='farmers'" aria-hidden="true">{{(f.label(x)||'F').charAt(0)}}</span>
+              <span class="fo-record-photo" ng-if="f.k==='cycles'||f.k==='pop'"><img ng-src="{{f.cropPhoto(x)}}" alt="" /></span>
+              <span class="fo-record-content">
+              <span class="fo-record-kicker">{{f.k==='farmers'?'FARMER PROFILE':f.k==='cycles'?'CROP CYCLE':f.k==='visits'?'FIELD VISIT':f.k==='reports'?'FIELD REPORT':'PACKAGE OF PRACTICES'}}</span>
               <span class="row"
                 ><b>{{f.label(x)}}</b
                 ><kk-status-badge
@@ -239,6 +235,7 @@
               ><small
                 >{{x.group||f.owner(x).name||x.season}} · #{{x.id}}　→</small
               >
+              </span>
             </button>
             <div class="row" ng-if="f.k==='reports'">
               <button ng-click="f.go('reports',x.id)">View</button
@@ -264,10 +261,10 @@
           <button ng-click="f.reset()">Clear filters</button>
         </article>
       </section>
-      <section ng-if="f.item&&!f.edit" ng-init="x=f.item">
-        <article>
-          <div class="row">
-            <h2>{{f.titles[f.k]}} · #{{x.id}}</h2>
+      <section class="fo-detail-screen" ng-if="f.item&&!f.edit" ng-init="x=f.item">
+        <article class="fo-detail-card fo-detail-overview">
+          <div class="fo-detail-title-row">
+            <div><span class="fo-eyebrow">{{f.k==='reports'?'FIELD REPORT':f.k==='cycles'?'CROP CYCLE':f.k==='visits'?'FIELD VISIT':f.k==='farmers'?'FARMER PROFILE':'CROP GUIDANCE'}}</span><h2>{{f.titles[f.k]}} · #{{x.id}}</h2></div>
             <button
               class="primary"
               ng-if="f.k!=='pop'&&f.k!=='farmers'&&x.status!=='Completed'&&!f.conflict"
@@ -276,8 +273,8 @@
               {{f.k==='visits'?'Record / edit visit':'Edit'}}
             </button>
           </div>
-          <p>{{f.subtitle(x)}}</p>
-          <div class="grid">
+          <p class="fo-detail-lede">{{f.subtitle(x)}}</p>
+          <div class="grid fo-detail-facts">
             <div
               ng-repeat="a in f.details"
               ng-if="x[a.key]&&!(f.conflict&&a.key==='cycle')"
@@ -285,64 +282,56 @@
               <small>{{a.label}}</small><strong>{{f.display(a,x)}}</strong>
             </div>
           </div>
-          <div ng-if="f.k==='farmers'">
+          <div class="fo-report-context-grid" ng-if="f.k==='reports'&&!f.conflict">
+            <div class="fo-context-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 11a3 3 0 1 0 0-6M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35"/></svg>
+              <span><b>{{f.owner(x).name}}</b><small>{{f.owner(x).village}} · {{f.owner(x).mobile}}</small></span>
+            </div>
+            <div class="fo-context-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z"/></svg>
+              <span><b>{{f.cycle(x).crop}} · {{f.cycle(x).variety}}</b><small>{{f.cycle(x).name}} · {{f.cycle(x).farm}} · {{f.cycle(x).acres}} acres</small></span>
+            </div>
+          </div>
+          <div class="fo-detail-group" ng-if="f.k==='farmers'">
             <h3>Farm and assignment</h3>
-            <p>{{x.state}} · {{x.district}} · {{x.village}} · {{x.kco}}</p>
-            <p>
-              {{x.officer}} · {{x.organizer||'Organizer unassigned'}} ·
-              {{x.group}}
-            </p>
+            <div class="grid fo-detail-facts fo-inline-facts">
+              <div><small>Location</small><strong>{{x.state}} · {{x.district}} · {{x.village}}</strong></div>
+              <div><small>Field team</small><strong>{{x.officer}} · {{x.kco}}</strong></div>
+              <div><small>Organizer and FPO</small><strong>{{x.organizer||'Organizer unassigned'}} · {{x.group}}</strong></div>
+            </div>
             <fo-family></fo-family>
-            <p>Farmer editing is awaiting approval.</p>
+            <p class="fo-demo-note">Farmer editing is awaiting approval.</p>
           </div>
-          <div ng-if="f.k==='cycles'">
-            <p>
-              {{x.state||f.owner(x).state}} ·
-              {{x.district||f.owner(x).district}} ·
-              {{x.block||f.owner(x).village}}
-            </p>
-            <p>
-              Additional varieties · {{x.extra||'None'}}<br />Senior officers ·
-              {{x.senior||'None'}}<br />POP · {{f.popFor(x).name}}
-              {{f.popFor(x).variety}}
-            </p>
-            <p>
-              Weather data · {{x.weather||'No'}}
-              <span ng-if="x.weather==='Yes'"
-                >{{x.weatherStart}} – {{x.weatherEnd}}</span
-              >
-            </p>
-            <p ng-repeat="y in x.yards">
-              Drying yard · {{y.name}} · {{y.village}}
-            </p>
-            <p ng-repeat="w in x.warehouses">Warehouse · {{w}}</p>
+          <div class="fo-detail-group" ng-if="f.k==='cycles'">
+            <h3>Crop management details</h3>
+            <div class="grid fo-detail-facts fo-inline-facts">
+              <div><small>Growing area</small><strong>{{x.state||f.owner(x).state}} · {{x.district||f.owner(x).district}} · {{x.block||f.owner(x).village}}</strong></div>
+              <div><small>Additional varieties</small><strong>{{x.extra||'None'}}</strong></div>
+              <div><small>Senior officers</small><strong>{{x.senior||'None'}}</strong></div>
+              <div><small>Package of Practices</small><strong>{{f.popFor(x).name}} · {{f.popFor(x).variety}}</strong></div>
+              <div><small>Weather data</small><strong>{{x.weather||'No'}} <span ng-if="x.weather==='Yes'">· {{x.weatherStart}} – {{x.weatherEnd}}</span></strong></div>
+              <div ng-repeat="y in x.yards"><small>Drying yard</small><strong>{{y.name}} · {{y.village}}</strong></div>
+              <div ng-repeat="w in x.warehouses"><small>Warehouse</small><strong>{{w}}</strong></div>
+            </div>
           </div>
-          <div ng-if="f.k==='visits'">
-            <p>
-              End date · {{x.until||x.date}} · Created by {{x.creator||'Demo
-              Field Officer'}}
-            </p>
-            <p ng-if="x.status==='Completed'">Completed visits are locked.</p>
-            <p ng-if="x.submitted">
-              Submitted locally · {{x.submitted|date:'medium'}}. No server
-              acknowledgement.
-            </p>
+          <div class="fo-detail-group" ng-if="f.k==='visits'">
+            <h3>Visit submission</h3>
+            <div class="grid fo-detail-facts fo-inline-facts">
+              <div><small>End date</small><strong>{{x.until||x.date}}</strong></div>
+              <div><small>Created by</small><strong>{{x.creator||'Demo Field Officer'}}</strong></div>
+              <div ng-if="x.status==='Completed'"><small>Visit status</small><strong>Completed visits are locked</strong></div>
+              <div ng-if="x.submitted"><small>Submission</small><strong>Saved locally · {{x.submitted|date:'medium'}} · No server acknowledgement</strong></div>
+            </div>
           </div>
           <div ng-if="f.k==='reports'&&!f.conflict">
-            <h3>Farmer and farmland</h3>
-            <p>
-              {{f.owner(x).name}} · {{f.owner(x).mobile}} ·
-              {{f.owner(x).village}}<br />Plot reference · {{f.cycle(x).farm}} ·
-              {{f.cycle(x).acres}} acres
-            </p>
-            <div class="row">
+            <div class="fo-detail-actions">
               <button ng-click="f.go('reports',x.id,'images')">
                 Images &amp; resources</button
               ><button ng-click="f.go('reports',x.id,'suggestions')">
                 Product suggestions
               </button>
             </div>
-            <h3>{{x.task||'Crop inspection'}} · {{x.date}}</h3>
+            <h3>{{x.task||'Crop inspection'}} · {{x.date|date:'mediumDate'}}</h3>
             <fo-products></fo-products>
             <p>No unknown products recorded.</p>
             <p ng-if="x.reportName">{{x.reportName}} · {{x.reportStatus}}</p>
@@ -358,7 +347,7 @@
               Preview {{file.name}}</button
             ><img ng-if="!file.pdf" ng-src="{{file.url}}" alt="{{file.name}}" />
           </p>
-          <div class="row">
+          <div class="fo-detail-actions">
             <button ng-if="f.owner(x)" ng-click="f.go('farmers',f.owner(x).id)">
               Farmer profile →</button
             ><button
@@ -378,7 +367,7 @@
             </button>
           </div>
         </article>
-        <article ng-if="f.k==='farmers'">
+        <article class="fo-detail-card fo-related-cycles" ng-if="f.k==='farmers'">
           <h2>Farm · {{x.farm}} · {{x.acres}} acres</h2>
           <button
             class="line"
@@ -388,20 +377,22 @@
             {{c.name}} <span>{{c.status}} ›</span></button
           ><button ng-click="f.go('cycles','new',x.id)">+ Add cycle</button>
         </article>
-        <article ng-if="f.k==='pop'">
+        <article class="fo-detail-card fo-pop-summary-card" ng-if="f.k==='pop'">
           <h2>Package of Practices · {{x.season}}</h2>
           <p>
             Illustrative stages for demo use only · Active · {{x.variety}} ·
             Flood irrigation
           </p>
           <h3>POP summary</h3>
-          <p>
-            Expected harvest · {{f.practice[0][2]}} quintals/acre<br />Expected
-            income · ₹{{f.income|number:0}}<br />Expected expenditure ·
-            ₹{{f.income*0.4|number:0}}<br />Duration · {{f.practice[4][0]}}
-            months
-          </p>
-          <div class="row">
+          <div class="fo-pop-metrics">
+            <div><small>Expected harvest</small><b>{{f.practice[0][2]}}</b><span>quintals / acre</span></div>
+            <div><small>Expected income</small><b>₹{{f.income|number:0}}</b><span>illustrative</span></div>
+            <div><small>Expected expenditure</small><b>₹{{f.income*0.4|number:0}}</b><span>illustrative</span></div>
+            <div><small>Duration</small><b>{{f.practice[4][0]}}</b><span>months</span></div>
+          </div>
+          <div class="fo-stage-panel">
+            <div class="fo-stage-heading"><div><span class="fo-eyebrow">GROWING STAGE</span><h3>{{x.stages[f.stage].stage}}</h3></div><span class="fo-stage-index">{{f.stage+1}} of {{x.stages.length}}</span></div>
+            <div class="row fo-stage-selector">
             <button
               ng-repeat="s in x.stages"
               ng-class="{primary:$index===f.stage}"
@@ -409,19 +400,19 @@
             >
               {{s.day}}
             </button>
+            </div>
+            <p>{{x.stages[f.stage].activity}}</p>
+            <div class="fo-stage-equipment"><small>Suggested equipment</small><b>{{x.stages[f.stage].product}}</b></div>
           </div>
-          <h3>{{x.stages[f.stage].stage}}</h3>
-          <p>{{x.stages[f.stage].activity}}</p>
-          <p>Suggested equipment · {{x.stages[f.stage].product}}</p>
-          <button ng-click="f.go('pop',x.id%4+1)">Next crop →</button>
+          <button class="primary" ng-click="f.go('pop',x.id%4+1)">Next crop →</button>
         </article>
         <div
           ng-if="f.k==='pop'||(f.k==='reports'&&x.practice)"
           ng-init="values=f.k==='pop'?f.practice:x.practice"
         >
-          <article ng-repeat="g in f.groups">
+          <article class="fo-practice-card" ng-repeat="g in f.groups">
             <h2>{{g[0]}}</h2>
-            <div class="grid" ng-init="row=values[$index]">
+            <div class="grid fo-practice-data" ng-init="row=values[$index]">
               <div ng-repeat="label in g[1]">
                 <small>{{label}}</small>{{row[$index]}}
               </div>
@@ -429,9 +420,10 @@
           </article>
         </div>
       </section>
-      <form ng-if="f.edit" ng-submit="f.save()">
-        <article ng-repeat="part in f.sections" ng-if="$index===f.step">
-          <small ng-if="f.k==='farmers'">Step {{f.step+1}} of 6</small>
+      <form class="fo-editor" ng-if="f.edit" ng-submit="f.save()">
+        <article class="fo-form-step" ng-repeat="part in f.sections" ng-if="$index===f.step">
+          <div class="fo-step-meta" ng-if="f.k==='farmers'"><span>REGISTRATION</span><b>Step {{f.step+1}} of 6</b></div>
+          <ol class="fo-stepper" ng-if="f.k==='farmers'" aria-label="Farmer registration progress"><li ng-repeat="step in f.sections track by $index" ng-class="{current:$index===f.step,complete:$index<f.step}" ng-attr-aria-current="{{$index===f.step?'step':undefined}}"><span>{{$index+1}}</span><small>{{step[0]}}</small></li></ol>
           <h2>
             {{f.mode?f.label(f.item)+' · #'+f.item.id:f.k==='reports'?'1. Basic
             report information':part[0]}}
@@ -574,10 +566,10 @@
             Provisional visit documentation · Select Completed and enter
             observations to finish.
           </p>
-          <div
+          <div class="fo-upload-section"
             ng-if="f.step===4||(f.k==='reports'&&f.mode!=='suggestions')||f.k==='visits'"
           >
-            <label
+            <label class="fo-upload-field"
               >{{f.step===4?'Profile photo · choose again to replace':'Photos'}}
               · JPG or PNG up to {{f.k==='reports'?'10 MB':'500 KB'}}<input
                 type="file"
@@ -585,7 +577,7 @@
                 fo-file="f.m.images"
                 fail="f.error=message"
             /></label>
-            <label ng-if="f.step===4"
+            <label class="fo-upload-field" ng-if="f.step===4"
               >Documents · PDF or photo up to 500 KB<input
                 type="file"
                 accept="application/pdf,image/jpeg,image/png"
@@ -787,8 +779,8 @@
             </button>
           </div>
         </article>
-        <div class="row">
-          <button type="button" ng-click="f.go(f.k,f.item.id)">Cancel</button
+        <div class="row fo-form-actions">
+          <button class="kk-btn kk-secondary" type="button" ng-click="f.go(f.k,f.item.id)">Cancel</button
           ><button type="button" ng-if="f.step" ng-click="f.step=f.step-1">
             Previous</button
           ><button

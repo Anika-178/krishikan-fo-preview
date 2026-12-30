@@ -6,10 +6,12 @@
 .gate-tools{justify-content:flex-end;font-size:12px;gap:18px}
 .gate-tools span{border:1px solid #dee5db;padding:6px 14px;border-radius:24px;background:white}
 .login-panel{margin:auto;width:min(100%,460px);padding:20px 0}
-.wordmark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:1px}
+.wordmark{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:1px}
 .wordmark small{display:block;color:#697d6a;font-size:11px;font-weight:400;letter-spacing:0}
-.wordmark img{display:block;width:44px;height:44px;object-fit:contain;padding:0;background:transparent;border-radius:0}
-.wordmark-divider{width:1px;height:32px;background:#cbd8ca;flex:none}
+.brand-art{position:relative;display:block;width:184px;height:28px;flex:none;overflow:hidden;background:#fff}
+.brand-art img{position:absolute;top:-22px;left:0;display:block;width:184px;max-width:none;height:auto;border-radius:0}
+.wordmark-divider{width:1px;height:34px;background:#cbd8ca;flex:none}
+.wordmark-copy{max-width:145px;color:#536b58;font-size:12px;font-weight:650;letter-spacing:0;line-height:1.25}
 .kicker{display:block;font-size:10px;letter-spacing:2px;color:#427e4d;margin:34px 0 10px}
 .kicker:before{content:"";display:inline-block;background:#78a760;width:7px;height:7px;border-radius:50%;margin-right:8px}
 .gate h1,.role-photo h1{font:normal clamp(40px,4vw,64px)/1.08 Georgia,serif;letter-spacing:-.055em;margin:0;outline:none}
@@ -43,4 +45,6 @@
 .workspace-demo textarea{display:block;width:100%;border:1px solid #bed2bd;border-radius:10px;padding:12px;font:16px Inter,Arial,sans-serif;margin:10px 0}
 @media(min-aspect-ratio:19/10){.story{background-size:cover;background-position:center 75%}}
 @media(max-width:930px),(max-aspect-ratio:1/1){.gate{display:block}.story{display:none}.gate-side{min-height:100dvh;padding:16px 6%;background:linear-gradient(#13382955,#183b2433) top/100% 108px no-repeat,url(india/3.jpeg) center 54%/cover no-repeat;background-size:100% 108px,100% auto;background-position:top,center -12vw;background-color:#fbfaf5;isolation:isolate;position:relative}.gate-side:before{content:"";position:absolute;inset:108px 0 0;background:#fbfaf5;z-index:-1;border-radius:22px 22px 0 0}.gate-tools{height:92px;align-items:start}.gate-tools button{color:white;text-shadow:0 1px 4px #13271e;background:#173f30bb;border-radius:24px;padding:8px 13px}.login-panel{padding:20px 0}.kicker{margin-top:22px}.gate-row button,.gate-row label{font-size:12px}.workspace-demo{padding:16px}}
+@media(max-width:600px){.wordmark{gap:9px}.brand-art{width:138px;height:21px}.brand-art img{width:138px;top:-16px}.wordmark-divider{height:28px}.wordmark-copy{max-width:110px;font-size:10px}}
+@media(max-width:390px){.brand-art{width:116px;height:18px}.brand-art img{width:116px;top:-13px}.wordmark-copy{max-width:100px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.gate button,.workspace-demo button{transition:none}}
