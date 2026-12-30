@@ -123,7 +123,7 @@
         officer,
         images: i
           ? []
-          : [{ name: "Crop sample", url: "assets/238_10528_imgCropPhoto.png" }],
+          : [{ name: "Crop sample", url: "assets/238_10528_imgCropPhoto.png", demo: true }],
         suggestions: [],
       }));
       const pop = crops.map((name, i) => ({
@@ -421,12 +421,22 @@
       ];
       f.cropPhoto = (x) => {
         const images = {
-          Chilli: "238_10528_imgCropPhoto.png",
-          Cotton: "238_10528_imgAerialPhoto.png",
-          Paddy: "238_1912_imgFarmlandCurves.png",
-          Turmeric: "238_10528_imgAgronomistInspectingCropLeaves.png",
+          Chilli: "../admin/india/pods.jpg",
+          Cotton: "../admin/assets/238_10528_imgAerialPhoto.png",
+          Paddy: "../admin/india/3.jpeg",
+          Turmeric: "../admin/assets/238_10528_imgCropPhoto.png",
         };
-        return "../admin/assets/" + (images[x.crop || x.name] || images.Chilli);
+        return images[f.cropName(x)] || images.Chilli;
+      };
+      f.cropName = (x) => x?.crop || f.cycle(x)?.crop || x?.name || "Chilli";
+      f.profilePhoto = (x) => x?.images?.find((pic) => pic.url && !pic.pdf)?.url || "";
+      f.statusTone = (x) => {
+        const value = x.health || x.status;
+        if (f.k === "reports")
+          return ({ Healthy: "success", Watch: "warning", "Needs Attention": "error", "Needs attention": "error" })[value] || "info";
+        if (f.k === "visits")
+          return ({ Completed: "success", Scheduled: "info", Pending: "warning" })[value] || "info";
+        return ({ Active: "success", Planned: "warning", Inactive: "info" })[value] || "info";
       };
       f.find = (k, id) => d[k].find((x) => x.id === +id);
       f.cycle = (x) => x?.snapshot || f.find("cycles", x?.cycle);

@@ -209,42 +209,55 @@
           </div>
         </article>
         <div class="fo-record-grid">
-          <div class="fo-record-cell"
-            ng-repeat="x in f.list | filter:f.visible | orderBy:f.sortKey:f.sort==='recent' as results"
-            ng-if="$index>=f.page*10&&$index<(f.page+1)*10"
-          >
-            <button class="record fo-record-card" ng-click="f.go(f.k,x.id)">
-              <span class="fo-record-avatar" ng-if="f.k==='farmers'" aria-hidden="true">{{(f.label(x)||'F').charAt(0)}}</span>
-              <span class="fo-record-photo" ng-if="f.k==='cycles'||f.k==='pop'"><img ng-src="{{f.cropPhoto(x)}}" alt="" /></span>
+          <article class="fo-record-card" ng-repeat="x in f.list | filter:f.visible | orderBy:f.sortKey:f.sort==='recent' as results" ng-if="$index>=f.page*10&&$index<(f.page+1)*10">
+            <button class="record fo-record-main" ng-click="f.go(f.k,x.id)" aria-label="Open {{f.k==='visits'||f.k==='reports'?f.owner(x).name:f.label(x)}}">
               <span class="fo-record-content">
-              <span class="fo-record-kicker">{{f.k==='farmers'?'FARMER PROFILE':f.k==='cycles'?'CROP CYCLE':f.k==='visits'?'FIELD VISIT':f.k==='reports'?'FIELD REPORT':'PACKAGE OF PRACTICES'}}</span>
-              <span class="row"
-                ><b>{{f.label(x)}}</b
-                ><kk-status-badge
-                  ng-if="x.status||x.health"
-                  label="{{x.status||x.health}}"
-                  tone="{{x.status==='Active'||x.health==='Healthy'?'success':'info'}}"
-                ></kk-status-badge></span
-              ><span>{{f.subtitle(x)}}</span
-              ><small ng-if="f.k==='farmers'"
-                >{{x.organizer||'Unassigned'}} · {{x.mobile}} · {{x.officer}} ·
-                {{x.kco}}</small
-              ><small ng-if="f.k==='reports'"
-                >{{f.owner(x).village}} · {{x.suggestions.length}}
-                products</small
-              ><small
-                >{{x.group||f.owner(x).name||x.season}} · #{{x.id}}　→</small
-              >
+                <span class="fo-record-kicker">{{f.k==='farmers'?'FARMER PROFILE':f.k==='cycles'?'CROP CYCLE':f.k==='visits'?'FIELD VISIT':f.k==='reports'?'FIELD REPORT · #'+x.id:'PACKAGE OF PRACTICES'}}</span>
+                <span class="fo-record-title-row" ng-if="f.k==='farmers'">
+                  <span class="fo-demo-avatar" ng-if="!f.profilePhoto(x)" role="img" aria-label="Illustrative demo avatar" title="Illustrative demo avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 18.5V20M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg><small>DEMO</small></span>
+                  <b>{{f.label(x)}}</b>
+                </span>
+                <span class="fo-record-title-row" ng-if="f.k!=='farmers'">
+                  <b>{{f.k==='visits'||f.k==='reports'?f.owner(x).name:f.label(x)}}</b>
+                  <kk-status-badge ng-if="x.status||x.health" label="{{x.status||x.health}}" tone="{{f.statusTone(x)}}"></kk-status-badge>
+                </span>
+                <span class="fo-record-facts" ng-if="f.k==='farmers'">
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>{{x.village}} · {{x.farm}}</span>
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3H4.5A1.5 1.5 0 0 0 3 4.5C3 13.6 10.4 21 19.5 21a1.5 1.5 0 0 0 1.5-1.5v-2.1l-4.4-1.5-1.7 2.1a16 16 0 0 1-6.9-6.9l2.1-1.7L8.6 5Z"/></svg>{{x.mobile}}</span>
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h2m2 0h2m-6 4h2m2 0h2m-6 4h2m2 0h2"/></svg>{{x.group||x.organizer||'Organisation unassigned'}}</span>
+                </span>
+                <span class="fo-record-facts" ng-if="f.k==='visits'">
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z"/></svg>{{f.cycle(x).crop}}</span>
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/></svg>{{x.date}} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>{{x.time}}</span>
+                </span>
+                <span class="fo-record-facts" ng-if="f.k==='reports'">
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z"/></svg>{{f.cycle(x).crop}} · {{f.cycle(x).variety}}</span>
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/></svg>{{x.date}} <span>· {{x.suggestions.length}} recommendations</span></span>
+                </span>
+                <span class="fo-record-facts" ng-if="f.k==='cycles'">
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z"/></svg>{{x.crop}} · {{x.variety}}</span>
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>{{f.owner(x).name}} · {{x.farm}}</span>
+                </span>
+                <span class="fo-record-facts" ng-if="f.k==='pop'">
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z"/></svg>{{x.variety}}</span>
+                  <span class="fo-record-fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/></svg>{{x.season}} season · {{x.stages.length}} crop stages</span>
+                </span>
+              </span>
+              <span class="fo-record-media" ng-if="f.k!=='farmers'||!f.profilePhoto(x)">
+                <img ng-src="{{f.k==='farmers'?f.cropPhoto(f.related(x)[0]):f.cropPhoto(x)}}" alt="Illustrative {{f.cropName(f.k==='farmers'?f.related(x)[0]:x)}} crop thumbnail" />
+                <span class="fo-image-tag">Illustrative crop</span>
+              </span>
+              <span class="fo-record-media fo-profile-photo-media" ng-if="f.k==='farmers'&&f.profilePhoto(x)">
+                <img ng-src="{{f.profilePhoto(x)}}" alt="Uploaded profile photograph for {{f.label(x)}}" />
+                <span class="fo-image-tag">Profile photo</span>
               </span>
             </button>
-            <div class="row" ng-if="f.k==='reports'">
-              <button ng-click="f.go('reports',x.id)">View</button
-              ><button ng-click="f.go('reports',x.id,'images')">Images</button
-              ><button ng-click="f.go('reports',x.id,'suggestions')">
-                Comment
-              </button>
-            </div>
-          </div>
+            <div class="fo-record-actions" ng-if="f.k==='farmers'"><button class="fo-profile-action" ng-click="f.go('farmers',x.id)">View Profile <span aria-hidden="true">→</span></button></div>
+            <div class="fo-record-actions" ng-if="f.k==='cycles'"><button ng-click="f.go('cycles',x.id)">View cycle <span aria-hidden="true">→</span></button></div>
+            <div class="fo-record-actions" ng-if="f.k==='visits'"><button ng-click="f.go('visits',x.id)">View visit <span aria-hidden="true">→</span></button></div>
+            <div class="fo-record-actions fo-report-actions" ng-if="f.k==='reports'"><button ng-click="f.go('reports',x.id)">View</button><button ng-click="f.go('reports',x.id,'images')">Images</button><button ng-click="f.go('reports',x.id,'suggestions')">Comment</button></div>
+            <div class="fo-record-actions" ng-if="f.k==='pop'"><button ng-click="f.go('pop',x.id)">View guidance <span aria-hidden="true">→</span></button></div>
+          </article>
         </div>
         <div class="row" ng-if="results.length>10">
           <button ng-disabled="!f.page" ng-click="f.changePage(-1)">
@@ -339,7 +352,7 @@
           <div class="grid">
             <figure ng-repeat="pic in x.images">
               <img ng-src="{{pic.url}}" alt="{{pic.name}}" />
-              <figcaption>{{pic.name}}</figcaption>
+              <figcaption>{{pic.name}} <small ng-if="f.k==='reports'&&(pic.demo||pic.name==='Crop sample')">Illustrative demo photo · not captured for this report</small><small ng-if="f.k==='reports'&&!pic.demo&&pic.name!=='Crop sample'">Uploaded field photograph</small><small ng-if="f.k==='farmers'">Uploaded profile photograph</small></figcaption>
             </figure>
           </div>
           <p ng-repeat="file in x.documents">
