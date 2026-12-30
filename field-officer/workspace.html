@@ -7,7 +7,7 @@
     </label>
   </script>
   <div class="fohead">
-    <strong><img src="../admin/assets/krishikan-mark.svg" width="37" height="37" alt="">Krishikan</strong><small>DEMO · Local only</small
+    <strong><img src="../admin/assets/krishikan-mark.svg" width="40" height="40" alt=""><span class="brand-divider" aria-hidden="true"></span><span>KRISHIKAN</span></strong><small>DEMO · Local only</small
     ><button ng-disabled="f.busy||f.pending" ng-click="f.logout()">
       Sign out
     </button>
@@ -25,8 +25,8 @@
             ng-attr-d="{{['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z','M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M8 15L11 18L16 13','M5 3H19V21H5ZM9 8H15M9 12H15M9 16H13','M4 6H20M4 12H20M4 18H20'][$index]}}"
           /></svg
         >{{['Home','Crop Cycles','Field Ops','Reports','More'][$index]}}</button
-      ><button class="desktop" ng-click="f.go('farmers')">Farmers</button
-      ><button class="desktop" ng-click="f.go('pop')">View POP</button>
+      ><button class="desktop" ng-click="f.go('farmers')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 11a3 3 0 1 0 0-6M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35"/></svg>Farmers</button
+      ><button class="desktop" ng-click="f.go('pop')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8c4-3 10-3 14 0M4 12c5-3 11-3 16 0M5 16c4-3 10-3 14 0M7 20c3-2 7-2 10 0"/></svg>View POP</button>
     </nav>
     <article ng-if="!f.ready">
       <p role="status">
@@ -58,11 +58,13 @@
               ng-model="f.searchText"
               aria-label="Find crop cycles"
               placeholder="Crop cycle, farmer or village"
-            /><button ng-click="f.applySearch()">Search cycles</button>
+            /><button class="primary search-submit" ng-click="f.applySearch()">Search cycles</button>
           </div>
-          <div class="row">
+          <div class="row home-filters" role="group" aria-label="Filter crop cycles by status">
             <button
               ng-repeat="s in ['All','Active','Inactive']"
+              ng-class="{selected:(f.homeStatus||'')===(s==='All'?'':s)}"
+              ng-attr-aria-pressed="{{(f.homeStatus||'')===(s==='All'?'':s)}}"
               ng-click="f.homeStatus=s==='All'?'':s;f.applySearch()"
             >
               {{s}}
@@ -74,8 +76,7 @@
             ng-repeat="n in ['farmers','cycles','visits','reports']"
             ng-click="f.metric(n)"
           >
-            {{['Assigned farmers','Active cycles','Pending visits','Field
-            reports'][$index]}}<b
+            <span class="metric-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path ng-attr-d="{{['M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 11a3 3 0 1 0 0-6M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35','M4 6h16v15H4zM8 3v5m8-5v5M4 10h16M8 14h3m-3 4h7','M5 4h14v17H5zM8 8h8M8 12h8M8 16h5','M4 19V5m0 14h16M8 15l3-4 3 2 5-7M16 6h3v3'][$index]}}"/></svg><span>{{['Assigned farmers','Active cycles','Pending visits','Field reports'][$index]}}</span></span><b
               >{{[f.db.farmers.length,f.active().length,f.next().length,f.db.reports.length][$index]}}</b
             >
           </button>
@@ -469,6 +470,7 @@
               <button
                 type="button"
                 ng-disabled="f.memberIndex!=null"
+                class="danger"
                 ng-click="f.m.family.splice($index,1)"
               >
                 Remove
@@ -605,7 +607,7 @@
                 />
                 <figcaption>
                   {{pic.name}}
-                  <button type="button" ng-click="files.splice($index,1)">
+                  <button class="danger" type="button" ng-click="files.splice($index,1)">
                     Remove
                   </button>
                 </figcaption>
@@ -683,7 +685,7 @@
             </button>
             <p ng-repeat="y in f.m.yards">
               {{y.name}} · {{y.village}}
-              <button type="button" ng-click="f.m.yards.splice($index,1)">
+              <button class="danger" type="button" ng-click="f.m.yards.splice($index,1)">
                 Remove yard
               </button>
             </p>
@@ -699,7 +701,7 @@
             </button>
             <p ng-repeat="w in f.m.warehouses">
               {{w}}
-              <button type="button" ng-click="f.m.warehouses.splice($index,1)">
+              <button class="danger" type="button" ng-click="f.m.warehouses.splice($index,1)">
                 Remove warehouse
               </button>
             </p>
@@ -775,7 +777,7 @@
             <div ng-if="!f.mode&&f.m.suggestions.length" ng-init="x=f.m">
               <fo-products></fo-products>
             </div>
-            <button
+            <button class="danger"
               type="button"
               ng-repeat="s in f.m.suggestions"
               ng-if="$index>=(f.item.suggestions.length||0)"
@@ -816,4 +818,4 @@
       <p role="alert" ng-if="f.error">{{f.error}}</p>
     </main>
   </div>
-</div>\n
+</div>

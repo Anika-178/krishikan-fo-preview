@@ -71,9 +71,31 @@
 .fo-cycles .banner{background-image:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_3123_imgCropCycleSeasons.png')}
 .fo-visits .banner{background-image:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_10528_imgFieldOfficerPhoto.png')}
 .fo-reports .banner{background-image:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_2904_imgFieldReports.png')}
-.fo-pop .banner{background-image:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_10528_imgAgronomistInspectingCropLeaves.png')}\n.fo nav svg path{fill:none!important;stroke:currentColor!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fo-pop .banner{background-image:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_10528_imgAgronomistInspectingCropLeaves.png')}
+.fo nav svg path{fill:none!important;stroke:currentColor!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .fo .row>button,.fo form>.row>button{flex:0 0 auto}
 .fo .record small{line-height:1.4}
 .fo .grid>article{min-width:0}
 .fo .metrics button{justify-content:space-between}
 .fo .fohead strong img{flex:none}
+.fo .fohead .brand-divider{width:1px;height:29px;background:#cbd8ca;flex:none}
+.fo .fowrap{gap:20px}
+.fo nav button{border-color:transparent;border-radius:9px;background:transparent;color:#405b46}
+.fo nav button:hover{border-color:transparent;background:#eef3eb;color:#284a34}
+.fo nav button.selected{border-color:transparent;background:#e6eee3;color:#284a34;box-shadow:inset 3px 0 #3b7650}
+.fo nav button svg{width:20px;height:20px}
+.fo-home .banner{background-position:center 23%}
+.fo-home section>article{margin:12px 0;padding:16px 18px}
+.fo .home-filters{justify-content:flex-start;gap:6px;margin:8px 0 0}
+.fo .home-filters button{min-width:68px;min-height:36px;padding:6px 14px;border:1px solid transparent;border-radius:999px;background:transparent;color:#4d6652}
+.fo .home-filters button.selected{border-color:#bfd2bd;background:#e3eee0;color:#214d32;box-shadow:0 1px 3px #183e3112}
+.fo button.primary.selected,.fo button.primary[aria-pressed=true]{border-color:#385b43;background:#385b43;color:#fff}
+.fo button.danger{border-color:#d8b8ae;background:#fff8f5;color:#873b2f}
+.fo button.danger:hover{border-color:#c98f80;background:#f9e8e1;color:#702b22}
+.fo .search-submit{min-width:124px}
+.fo .metrics button{display:flex;align-items:center;gap:12px;text-align:left}
+.fo .metric-label{display:flex;min-width:0;align-items:center;gap:10px;flex:1}
+.fo .metric-label svg{width:38px;height:38px;padding:8px;flex:none;border-radius:11px;background:#eef4eb;color:#3b6848;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fo .metric-label span{font-size:13px;font-weight:650;line-height:1.35}
+.fo .metrics b{margin-left:auto}
+@media(max-width:600px){.fo .home-filters{align-items:center}.fo .home-filters button{min-width:64px;min-height:34px;padding:5px 11px}.fo .search-submit{min-width:104px}.fo .metric-label{gap:7px}.fo .metric-label svg{width:32px;height:32px;padding:6px}.fo .metric-label span{font-size:12px}}
