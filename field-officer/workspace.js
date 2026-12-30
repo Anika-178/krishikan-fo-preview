@@ -123,7 +123,7 @@
         officer,
         images: i
           ? []
-          : [{ name: "Crop sample", url: "assets/238_10528_imgCropPhoto.png", demo: true }],
+          : [{ name: "Crop sample", url: "../field-officer/photos/plot.webp", demo: true }],
         suggestions: [],
       }));
       const pop = crops.map((name, i) => ({
@@ -412,24 +412,24 @@
         { label: "View farmers", help: "Open assigned profiles", route: "farmers", icon: "M3 20v-1.5A3.5 3.5 0 0 1 6.5 15h5a3.5 3.5 0 0 1 3.5 3.5V20M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 11a3 3 0 0 0 0-6M18 15a3.5 3.5 0 0 1 3 3.5V20" },
       ];
       f.exploreCards = [
-        { title: "Farmer Management", description: "Profiles, farms and crop-cycle links", route: "farmers", image: "../admin/assets/238_2458_imgFarmerDirectory.png", icon: "M3 20v-1.5A3.5 3.5 0 0 1 6.5 15h5a3.5 3.5 0 0 1 3.5 3.5V20M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 11a3 3 0 1 0 0-6M18 15a3.5 3.5 0 0 1 3 3.5V20" },
-        { title: "Crop-Cycle Management", description: "Seasons, crop details and status", route: "cycles", image: "../admin/assets/238_3123_imgCropCycleSeasons.png", icon: "M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z" },
-        { title: "Field Visit Documentation", description: "Schedule visits and record findings", route: "visits", image: "../admin/assets/238_10528_imgFieldOfficerPhoto.png", icon: "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 15l3 3 5-6" },
-        { title: "Field Reports", description: "Review observations and suggestions", route: "reports", image: "../admin/assets/238_2904_imgFieldReports.png", icon: "M5 3h14v18H5zM9 8h6M9 12h6M9 16h4" },
-        { title: "View POP", description: "Open crop-stage recommendations", route: "pop", image: "../admin/assets/238_2662_imgPackageOfPractices.png", icon: "M12 3v18M5 8c4-3 10-3 14 0M4 12c5-3 11-3 16 0M5 16c4-3 10-3 14 0M7 20c3-2 7-2 10 0" },
-        { title: "Farmer Registration", description: "Register a farmer and farmland", route: "farmers", id: "new", image: "../admin/assets/238_2458_imgRegisterFarmerBasicInformation.png", icon: "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M19 8v6m-3-3h6" },
+        { title: "Farmer Management", description: "Profiles, farms and crop-cycle links", route: "farmers", image: "../field-officer/photos/farmers.webp", icon: "M3 20v-1.5A3.5 3.5 0 0 1 6.5 15h5a3.5 3.5 0 0 1 3.5 3.5V20M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M17 11a3 3 0 1 0 0-6M18 15a3.5 3.5 0 0 1 3 3.5V20" },
+        { title: "Crop-Cycle Management", description: "Seasons, crop details and status", route: "cycles", image: "../field-officer/photos/cycles.webp", icon: "M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z" },
+        { title: "Field Visit Documentation", description: "Schedule visits and record findings", route: "visits", image: "../field-officer/photos/team.webp", icon: "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M8 15l3 3 5-6" },
+        { title: "Field Reports", description: "Review observations and suggestions", route: "reports", image: "../field-officer/photos/reports.webp", icon: "M5 3h14v18H5zM9 8h6M9 12h6M9 16h4" },
+        { title: "View POP", description: "Open crop-stage recommendations", route: "pop", image: "../field-officer/photos/pop.webp", icon: "M12 3v18M5 8c4-3 10-3 14 0M4 12c5-3 11-3 16 0M5 16c4-3 10-3 14 0M7 20c3-2 7-2 10 0" },
+        { title: "Farmer Registration", description: "Register a farmer and farmland", route: "farmers", id: "new", image: "../field-officer/photos/register.webp", icon: "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M19 8v6m-3-3h6" },
       ];
-      f.cropPhoto = (x) => {
-        const images = {
-          Chilli: "../admin/india/pods.jpg",
-          Cotton: "../admin/india/49.jpeg",
-          Paddy: "../admin/assets/fo-paddy-illustration.jpg",
-          Turmeric: "../admin/assets/238_10528_imgCropPhoto.png",
-        };
-        return images[f.cropName(x)] || images.Turmeric;
-      };
-      f.hasCropPhoto = (x) => ["Chilli", "Paddy"].includes(f.cropName(x));
-      f.cropName = (x) => x?.crop || f.cycle(x)?.crop || x?.name || "Chilli";
+      const photo = (key) => "../field-officer/photos/" + key + ".webp";
+      f.cropName = (x) => x?.crop || f.cycle(x)?.crop || x?.name;
+      f.hasCropPhoto = (x) => crops.includes(f.cropName(x));
+      f.cropPhoto = (x) => photo(f.hasCropPhoto(x) ? f.cropName(x).toLowerCase() : "field");
+      f.cardPhoto = (x) => f.k === "farmers"
+        ? f.profilePhoto(x) || photo(["field", "plot", "harvest", "tools", "water", "visits"][(x.id - 1) % 6])
+        : f.cropPhoto(x);
+      f.previewImage = (pic) => pic.name === "Crop sample" && pic.url === "assets/238_10528_imgCropPhoto.png"
+        ? photo("plot") : pic.url;
+      f.photoLabel = (pic) => pic.demo || pic.url?.startsWith("assets/")
+        ? "Demo image" : "Uploaded photo";
       f.profilePhoto = (x) => x?.images?.find((pic) => pic.url && !pic.pdf)?.url || "";
       f.statusTone = (x) => {
         const value = x.health || x.status;

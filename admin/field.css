@@ -81,10 +81,10 @@
 .fo button.fo-metric-card{position:relative;display:flex;min-height:104px;align-items:flex-end;justify-content:space-between;gap:10px;padding:15px;overflow:hidden;border-color:#e0e7de;border-radius:12px;background-color:#f4f8f1;background-position:center;background-size:cover;color:#183e31;text-align:left}
 .fo button.fo-metric-card:before{position:absolute;inset:0;background:linear-gradient(90deg,#f7fbf3f2 0%,#f7fbf3df 62%,#f7fbf3a1 100%);content:""}
 .fo button.fo-metric-card>span{position:relative;z-index:1}
-.fo button.metric-farmers{background-image:url("../admin/assets/238_2458_imgFarmerDirectory.png")}
-.fo button.metric-cycles{background-image:url("../admin/assets/238_3123_imgCropCycleSeasons.png")}
-.fo button.metric-visits{background-image:url("../admin/assets/238_10528_imgFieldOfficerPhoto.png")}
-.fo button.metric-reports{background-image:url("../admin/assets/238_2904_imgFieldReports.png")}
+.fo button.metric-farmers{background-image:url(../field-officer/photos/farmers.webp)}
+.fo button.metric-cycles{background-image:url(../field-officer/photos/cycles.webp)}
+.fo button.metric-visits{background-image:url(../field-officer/photos/inspect.webp)}
+.fo button.metric-reports{background-image:url(../field-officer/photos/reports.webp)}
 .fo .fo-metric-copy{display:grid;gap:5px}
 .fo .fo-metric-copy small{max-width:140px;color:#3f5847;font-size:11px;font-weight:650}
 .fo .fo-metric-copy b{color:#214d35;font-size:29px;line-height:1}
@@ -390,3 +390,100 @@
  .fo .fo-action-icon{width:31px;height:31px;flex-basis:31px}.fo .fo-action-card small{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.fo *,.fo *:before,.fo *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Field screens use the Admin workspace grid and shared colour tokens. */
+.fo{background:var(--kk-bg);--leaf:#23573c}
+.fo .fo-sidebar,.fo .fo-record-card,.fo .fo-form-step,.fo .fo-detail-card,.fo .fo-panel{box-shadow:none;border-color:var(--fo-line);border-radius:16px}
+.fo .fo-nav-links button.selected{background:var(--kk-soft);color:var(--kk-dark)}
+.fo .banner.fo-module-banner{background:linear-gradient(90deg,#053d29 0%,#064b34e8 27%,#073a1f75 57%,transparent 86%),url(../field-officer/photos/hero.webp) center 57%/cover;min-height:184px}
+.fo .fo-module-banner:after,.fo .fo-list-heading .fo-eyebrow,.fo .fo-list-summary,.fo .fo-record-actions:not(.fo-report-actions):before{display:none}
+.fo .fo-banner-action{background:white;color:var(--fo-deep)}
+.fo .fo-metric-card:before{background:linear-gradient(90deg,#fbfaf3 9%,#fbfaf3eb 42%,transparent 100%)!important}
+.fo button.fo-metric-card{min-height:118px;background-position:right center;background-size:66% auto;background-repeat:no-repeat;background-color:#fbfaf3}
+.fo .fo-metric-copy small,.fo .fo-row-copy b,.fo .fo-action-card b{font-size:13px}
+.fo .fo-action-card small,.fo .fo-row-copy small,.fo .fo-condition-grid span,.fo .fo-condition-grid b{font-size:12px}
+.fo .fo-action-card small,.fo .fo-record-fact,.fo .fo-row-copy small{font-weight:450}
+.fo .fo-explore-grid,.fo .fo-action-grid,.fo .fo-record-grid{gap:16px}
+.fo .workspace.fo-explore-card{display:grid;grid-template-columns:56% 44%;min-height:186px;align-items:stretch}
+.fo .workspace .fo-explore-photo{grid-area:1/2;align-self:center;width:calc(100% - 10px);height:156px;border-radius:12px}
+.fo .workspace .fo-explore-copy{grid-area:1/1;padding:14px;display:flex;flex-direction:column;align-items:start;gap:6px}
+.fo .workspace .fo-action-icon{position:static}
+.fo .workspace h3{font-size:16px;margin:0}
+.fo .workspace p{font-size:12px;min-height:0;margin:0}
+.fo .workspace .fo-card-open{margin-top:auto;font-size:12px;min-height:42px}
+.fo .fo-list-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.fo .fo-list-toolbar>:not(.fo-list-search-row):not(label){grid-column:1/-1}
+.fo .fo-list-toolbar>label{grid-column:2;grid-row:2;margin:0}
+.fo .fo-list-toolbar>label select{width:115px}
+.fo .fo-list-heading h2{font-size:16px}
+.fo .fo-record-main.record{grid-template-columns:minmax(0,1fr) 34%;align-items:center}
+.fo .fo-record-main .fo-record-media{width:100%;height:114px}
+.fo .fo-record-content{gap:8px}
+.fo .fo-record-title-row>b{flex:1 1 auto}
+.fo .fo-record-title-row>b,.fo .fo-farmer-name>b{font-size:16px}
+.fo .fo-record-fact{font-size:13px}
+.fo .fo-record-actions>button,.fo .fo-form-actions button,.fo .fo-stage-selector button,.fo .fo-detail-actions button,.fo dialog button{min-height:44px;font-size:13px}
+.fo .fo-record-actions .fo-profile-action{margin:0}
+.fo .fo-record-actions button:first-child{background:var(--kk-soft)}
+.fo .fo-record-title-row .kk-tone-error{color:#953f3d;background:#fbe7e5}
+.fo .fo-detail-title-row{justify-content:flex-start}
+.fo .fo-detail-title-row button{margin-left:auto}
+.fo .fo-detail-facts>div,.fo .fo-practice-data>div{padding:12px;background:#f6f8f3;border:0}
+.fo .fo-detail-facts small,.fo .fo-practice-data small,.fo .fo-pop-metrics small,.fo .fo-family-member small,.fo .fo-stepper li small{font-size:12px;color:#536958}
+.fo .fo-detail-facts strong,.fo .fo-practice-data>div,.fo .fo-detail-card>p,.fo .fo-form-step label,.fo .fo-form-step .practice h3,.fo table,.fo .fo-detail-screen table{font-size:14px}
+.fo .practice-thumb{float:right;width:84px;height:52px;border-radius:9px;object-fit:cover;margin-bottom:10px}
+.fo .fo-practice-data{clear:both}
+.fo .fo-form-step .practice{border-left:4px solid #90af86;padding:16px;background:#fafbf8}
+.fo .fo-form-step :is(input:not([type=checkbox],[type=radio]),select,textarea){min-height:46px;font-size:15px;background:white;border-color:#b8cbb9}
+.fo .fo-form-step :is(input,select,textarea).ng-touched.ng-invalid{border-color:#a24e39}
+.fo .fo-upload-field{min-height:120px}
+.fo input::file-selector-button{padding:10px;border:0;background:var(--kk-soft);color:var(--fo-deep);border-radius:8px}
+.fo .fo-form-actions{bottom:8px}
+.fo .fo-detail-card figure img{width:100%;height:210px;object-fit:contain;background:#f5f7f3;border-radius:12px}
+.fo figcaption,.fo .photo-credit{font-size:13px;color:#375d46}
+.fo .photo-credit{justify-self:end;padding:10px}
+.fo dialog{border-radius:18px;text-align:center}
+.fo [role=alert],.fo [role=status]{font-size:14px;border-left-width:4px}
+.fo :is(button,input,select,textarea){scroll-margin-block:100px}
+.fo .fo-list-screen>article:last-child{padding:24px;background:white;border:1px dashed #aac3ad;text-align:center}
+@media(max-width:1080px){.fo .fo-list-toolbar{display:flex;flex-direction:column;align-items:stretch}.fo .fo-list-toolbar>label{align-self:start}.fo .fo-explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){.fo .fo-form-actions{bottom:66px}.fo .fo-action-grid{gap:8px}}
+@media(max-width:720px){
+.fo .fo-explore-grid,.fo .fo-record-grid{grid-template-columns:minmax(0,1fr)}
+.fo .fo-record-main.record{grid-template-columns:minmax(0,1fr) 30%}
+.fo .fo-record-main .fo-record-media{height:96px}
+.fo .fo-image-tag{white-space:normal;font-size:10px}
+.fo .fo-record-fact{font-size:12px}
+.fo .fo-detail-title-row{flex-direction:row;flex-wrap:wrap;align-items:center}
+.fo .fo-stepper li:not(.current) small{display:none}
+.fo .fo-stepper li.current small{display:none}
+.fo .fo-module-banner{flex-direction:column;align-items:start!important;justify-content:end!important;padding-top:42px!important}
+.fo .fo-action-card b{font-size:12px}.fo .fo-action-card small{display:none}
+.fo .fo-form-step :is(input,select,textarea){font-size:16px}
+.fo .fo-record-title-row>b{font-size:15px}
+.fo .fo-metrics button.fo-metric-card{background-size:cover}
+}
+
+.fo .fo-list-toolbar:has([aria-expanded=true])>label{grid-row:auto;grid-column:1/-1}
+.fo .fo-list-toolbar:has([aria-expanded=true]) .fo-list-search-row{grid-column:1/-1}
+.fo .fo-list-toolbar .grid{margin:0}
+.fo .fo-list-screen>.fo-list-toolbar:last-child{padding:16px}
+.fo .fo-record-main .fo-record-media img{height:100%;object-fit:cover}
+.fo .fo-record-card:focus-within{border-color:var(--fo-green)}
+.fo .fo-detail-card .fo-record-media img{height:100%;object-fit:cover}
+.fo .fo-stepper li.current>span{outline:3px solid #c4dec4;outline-offset:2px}
+.fo .fo-stepper li.complete>span{background:#daedda;color:#205637}
+.fo .fo-form-step input[type=checkbox],.fo .fo-form-step input[type=radio]{accent-color:var(--fo-green);width:20px;height:20px}
+.fo .fo-form-step figure img{width:100%;background:#f4f6f2}
+.fo .fo-list-screen>.fo-empty-state{justify-items:center;text-align:center}
+.fo .fo-loading:before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;border:2px solid #a1c6a1;border-top-color:var(--fo-green);border-radius:50%;animation:fo-spin 1s linear infinite}
+@keyframes fo-spin{to{transform:rotate(360deg)}}
+@media(max-width:720px){
+.fo .banner.fo-module-banner{background-image:linear-gradient(90deg,#053d29f5,#064b3466),url(../field-officer/photos/hero.webp)}
+.fo .fo-metric-card:before{background:linear-gradient(90deg,#fbfaf3 6%,#fbfaf3ef 48%,#fbfaf338)!important}
+.fo .fo-home-filters button,.fo .fo-text-action{min-height:42px}
+.fo .fo-home-filters{flex-wrap:wrap}
+.fo .fo-record-main .fo-record-media{min-width:0}
+.fo .fo-record-actions button{padding-inline:5px}
+.fo .fo-form-actions{bottom:calc(64px + env(safe-area-inset-bottom))}
+}

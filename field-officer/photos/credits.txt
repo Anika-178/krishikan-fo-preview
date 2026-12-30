@@ -1,0 +1,31 @@
+Illustrative photography | Krishikan Field Officer
+
+Turmeric — Curcuma longa-4-yercaud-salem-India.JPG by Yercaud-elango
+https://commons.wikimedia.org/wiki/File:Curcuma_longa-4-yercaud-salem-India.JPG
+Resized and converted to WebP. The adapted image remains under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Cotton — Mature Cotton Boll
+https://commons.wikimedia.org/wiki/File:Mature_Cotton_Boll.jpg
+CC0 1.0, attribution optional. Resized and converted to WebP.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Project imagery reused from the Admin and Farmer applications. Original terms apply.
+Paddy originally comes from Farmer assets/field.jpg.
+chilli — admin/india/green.jpg
+paddy — admin/assets/fo-paddy-illustration.jpg
+hero — admin/india/3.jpeg
+farmers — admin/assets/238_2458_imgFarmerDirectory.png
+cycles — admin/figma/30a5767881763cb2.jpg
+visits — admin/india/planting.jpg
+reports — admin/figma/d093de7c529dab7a.jpg
+pop — admin/india/17.jpeg
+register — admin/figma/f4fd5f4eafdc8a53.jpg
+soil — admin/india/19.jpeg
+water — admin/india/31.jpeg
+tools — admin/india/49.jpeg
+inspect — admin/assets/238_10528_imgFieldOfficerInspectingCrops.png
+team — admin/assets/238_10528_imgFieldOfficerPhoto.png
+field — admin/assets/238_2904_imgFieldReports.png
+harvest — admin/figma/851d0ea9b31ca32e.jpg
+plot — admin/india/plot.jpg

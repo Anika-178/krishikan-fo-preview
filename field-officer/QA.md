@@ -1,6 +1,17 @@
 # Field Officer UI/UX QA
 
-## Scope
+## Photography and layout review
+
+Chromium local checks after the second visual pass, using synthetic records:
+
+- Regression suites A through H passed 41, 18, 23, 25, 12, 16, 45 and 8 checks respectively (188 total). A first timed out at login with connection refusals during concurrent testing. It passed in isolation. No failed assertions or browser errors in the successful runs.
+- 18 routes at 320, 390, 768, 1280 and 1366 CSS pixels passed 90/90 checks for heading presence, page width and decoded FO images. No HTTP, console or page errors on the standalone run. Screenshots at 390, 768 and 1366 informed a second pass on hero contrast, focus and the demo gallery.
+- Compared the rendered Admin overview and field operations with the FO workspace. Figma access was unavailable. No claim of pixel parity, production backend integration or physical-device coverage.
+- See photos/credits.txt for local WebP sources and terms. Sample images illustrate workflows and are not evidence of actual visits.
+
+## Earlier QA history
+
+### Scope
 
 This pass refined the existing AngularJS Field Officer workspace inside the shared Admin login shell. It used synthetic browser-local records and the existing Krishikan assets. The generated logo mark was removed; the source logo image already used by Admin, `admin/assets/imgImage4.png`, is reused for the login and FO header/sidebar. The embedded Admin Workspace tagline is outside the visible logo crop; the role label is rendered as FO text below/alongside the asset.
 
