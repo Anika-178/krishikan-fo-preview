@@ -214,8 +214,8 @@
               <span class="fo-record-content">
                 <span class="fo-record-kicker">{{f.k==='farmers'?'FARMER PROFILE':f.k==='cycles'?'CROP CYCLE':f.k==='visits'?'FIELD VISIT':f.k==='reports'?'FIELD REPORT · #'+x.id:'PACKAGE OF PRACTICES'}}</span>
                 <span class="fo-record-title-row" ng-if="f.k==='farmers'">
-                  <span class="fo-demo-avatar" ng-if="!f.profilePhoto(x)" role="img" aria-label="Illustrative demo avatar" title="Illustrative demo avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 18.5V20M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg><small>DEMO</small></span>
-                  <b>{{f.label(x)}}</b>
+                  <span class="fo-demo-avatar" ng-if="!f.profilePhoto(x)" role="img" aria-label="Illustrative demo avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 18.5V20M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg></span>
+                  <span class="fo-farmer-name"><b>{{f.label(x)}}</b><small ng-if="!f.profilePhoto(x)">Demo avatar</small></span>
                 </span>
                 <span class="fo-record-title-row" ng-if="f.k!=='farmers'">
                   <b>{{f.k==='visits'||f.k==='reports'?f.owner(x).name:f.label(x)}}</b>

@@ -168,28 +168,29 @@
 .fo .fo-list-toolbar .row{margin:10px 0 0}
 .fo .fo-list-toolbar [aria-expanded=true]{background:#eaf3e8}
 .fo .fo-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
-.fo .fo-record-card{display:grid;min-width:0;min-height:164px;grid-template-rows:minmax(0,1fr) auto;gap:7px;margin:0;padding:10px;border:1px solid #e0e7de;border-radius:12px;background:#fff;box-shadow:0 2px 8px #1b39260a}
+.fo .fo-record-card{display:grid;min-width:0;min-height:174px;grid-template-rows:minmax(0,1fr) auto;gap:7px;margin:0;padding:12px;border:1px solid #e0e7de;border-radius:12px;background:#fff;box-shadow:0 2px 8px #1b39260a}
 .fo .fo-record-card:hover{border-color:#b9d0b9;box-shadow:0 3px 12px #1d4b3012}
-.fo button.fo-record-main{display:grid;width:100%;min-width:0;min-height:96px;grid-template-columns:minmax(0,1fr) 98px;align-items:stretch;gap:11px;margin:0;padding:3px;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;box-shadow:none}
+.fo button.fo-record-main{display:grid;width:100%;min-width:0;min-height:102px;grid-template-columns:minmax(0,1fr) 112px;align-items:stretch;gap:12px;margin:0;padding:3px;border:0;border-radius:8px;background:transparent;color:inherit;text-align:left;box-shadow:none}
 .fo button.fo-record-main:hover{border:0;background:#fbfcfa;color:inherit;box-shadow:none}
 .fo .fo-record-content{display:grid;min-width:0;align-content:start;gap:5px}
-.fo .fo-record-kicker{color:#7a897b;font-size:9px;font-weight:800;letter-spacing:.11em}
-.fo .fo-record-title-row{display:flex;min-width:0;align-items:center;gap:7px}
-.fo .fo-record-title-row>b{min-width:0;flex:1;color:#2c4934;font-size:13px;line-height:1.3}
+.fo .fo-record-kicker{color:#657a69;font-size:10px;font-weight:800;letter-spacing:.09em}
+.fo .fo-record-title-row{display:flex;min-width:0;align-items:center;gap:7px;flex-wrap:wrap}
+.fo .fo-record-title-row>b,.fo .fo-farmer-name>b{min-width:0;flex:1;color:#2c4934;font-size:15px;line-height:1.3}
+.fo .fo-farmer-name{display:grid;gap:1px}
+.fo .fo-farmer-name small{font-size:10px;color:#64776a}
 .fo .fo-record-title-row kk-status-badge{flex:0 0 auto}
-.fo .fo-record-title-row .kk-badge{padding:3px 8px;font-size:10px;line-height:1.25}
-.fo .fo-record-facts{display:grid;min-width:0;gap:3px}
-.fo .fo-record-fact{display:flex;min-width:0;align-items:center;gap:5px;color:#53685a;font-size:10px;line-height:1.35}
-.fo .fo-record-fact svg{width:13px;height:13px;flex:0 0 13px;fill:none;stroke:#648568;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fo .fo-record-title-row .kk-badge{padding:3px 8px;font-size:11px;line-height:1.25}
+.fo .fo-record-facts{display:grid;min-width:0;gap:4px}
+.fo .fo-record-fact{display:flex;min-width:0;align-items:center;gap:6px;color:#465e4e;font-size:12px;line-height:1.35;flex-wrap:wrap}
+.fo .fo-record-fact svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:#53775a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .fo .fo-demo-avatar{position:relative;display:grid;width:34px;height:34px;flex:0 0 34px;place-items:center;overflow:hidden;border:1px solid #dce8d9;border-radius:50%;background:#edf4e9;color:#386347}
 .fo .fo-demo-avatar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.fo .fo-demo-avatar small{position:absolute;right:-1px;bottom:-1px;padding:1px 4px;border:1px solid #fff;border-radius:5px;background:#52775a;color:#fff;font-size:6px;font-weight:800;letter-spacing:.04em;line-height:1.3}
-.fo .fo-record-media{position:relative;display:block;width:98px;height:88px;min-height:88px;align-self:center;overflow:hidden;border-radius:10px;background:#edf3e9}
+.fo .fo-record-media{position:relative;display:block;width:112px;height:94px;min-height:94px;align-self:center;overflow:hidden;border-radius:10px;background:#edf3e9}
 .fo .fo-record-media img{display:block;width:100%;height:100%;object-fit:cover}
-.fo .fo-image-tag{position:absolute;right:4px;bottom:4px;max-width:calc(100% - 8px);overflow:hidden;padding:2px 4px;border:1px solid #ffffffb8;border-radius:5px;background:#ffffffed;color:#405d46;font-size:7px;font-weight:700;line-height:1.15;text-overflow:ellipsis;white-space:nowrap}
+.fo .fo-image-tag{position:absolute;right:4px;bottom:4px;max-width:calc(100% - 8px);overflow:hidden;padding:2px 4px;border:1px solid #ffffffb8;border-radius:5px;background:#ffffffed;color:#405d46;font-size:9px;font-weight:700;line-height:1.15;text-overflow:ellipsis;white-space:nowrap}
 .fo .fo-profile-photo-media .fo-image-tag{color:#254e36}
 .fo .fo-record-actions{display:flex;min-height:34px;align-items:center;gap:6px;padding-top:7px;border-top:1px solid #edf1ec}
-.fo .fo-record-actions>button{min-height:30px;padding:5px 9px;border-color:transparent;border-radius:7px;background:#f3f7f1;color:#2d6241;font-size:10px}
+.fo .fo-record-actions>button{min-height:36px;padding:7px 12px;border-color:transparent;border-radius:7px;background:#f3f7f1;color:#2d6241;font-size:12px}
 .fo .fo-record-actions>button:hover{border-color:#c9dcc6;background:#eaf3e7}
 .fo .fo-record-actions .fo-profile-action{margin-left:auto}
 .fo .fo-report-actions>button{flex:1}
@@ -357,8 +358,8 @@
  .fo .fo-list-search-row{grid-template-columns:1fr 1fr}.fo .fo-list-search-row>input{grid-column:1/-1}
  .fo .fo-pop-selector{align-items:stretch;flex-direction:column;gap:8px}.fo .fo-pop-selector>label{width:100%}
  .fo .fo-record-grid{grid-template-columns:minmax(0,1fr)}
- .fo button.fo-record-main{grid-template-columns:minmax(0,1fr) 92px;gap:9px}
- .fo .fo-record-media{width:92px;height:74px;min-height:74px}
+ .fo button.fo-record-main{grid-template-columns:minmax(0,1fr) 98px;gap:9px}
+ .fo .fo-record-media{width:98px;height:78px;min-height:78px}
  .fo .fo-record-card{min-height:140px}
  .fo .fo-detail-title-row{align-items:flex-start;flex-direction:column}
  .fo .fo-detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -381,8 +382,8 @@
  .fo .fo-record-card{padding:8px}
  .fo button.fo-record-main{grid-template-columns:minmax(0,1fr) 78px;gap:7px}
  .fo .fo-record-media{width:78px;height:70px;min-height:70px}
- .fo .fo-record-fact{font-size:9px}.fo .fo-record-title-row>b{font-size:12px}
- .fo .fo-report-actions{gap:4px}.fo .fo-record-actions>button{padding:5px 7px;font-size:9px}
+ .fo .fo-record-fact{font-size:11px}.fo .fo-record-title-row>b,.fo .fo-farmer-name>b{font-size:13px}
+ .fo .fo-image-tag{font-size:8px}.fo .fo-report-actions{gap:4px}.fo .fo-record-actions>button{padding:6px 7px;font-size:11px}
  .fo .fo-metric-copy small{max-width:105px;font-size:10px}.fo .fo-metric-copy b{font-size:25px}
  .fo .fo-action-grid,.fo .fo-explore-grid{gap:7px}
  .fo button.fo-action-card{min-height:70px;padding:8px;gap:7px}
