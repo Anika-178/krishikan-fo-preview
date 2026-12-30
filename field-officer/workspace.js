@@ -422,9 +422,9 @@
       f.cropPhoto = (x) => {
         const images = {
           Chilli: "../admin/india/pods.jpg",
-          Cotton: "../admin/assets/238_10528_imgAerialPhoto.png",
-          Paddy: "../admin/india/3.jpeg",
-          Turmeric: "../admin/assets/238_10528_imgCropPhoto.png",
+          Cotton: "../admin/india/rows.jpg",
+          Paddy: "../admin/assets/fo-paddy-illustration.jpg",
+          Turmeric: "../admin/india/vegetable.jpg",
         };
         return images[f.cropName(x)] || images.Chilli;
       };
