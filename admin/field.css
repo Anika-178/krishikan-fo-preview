@@ -1,0 +1,389 @@
+.admin-figma:has(.fo) {
+  overflow: auto;
+  height: auto;
+  background: #f6f7ef;
+}
+.fo {
+  min-height: 100vh;
+  color: #20342a;
+  background: #f6f7ef;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  --leaf: var(--kk-green);
+}
+.fo * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.fo .fohead,
+.fo .row,
+.fo .line,
+.fo nav,
+.fohead strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fo .fohead {
+  padding: 14px 5%;
+  background: white;
+  border-bottom: 1px solid #dde5d9;
+}
+.fohead strong {
+  font-size: 23px;
+  color: var(--leaf);
+}
+.fo .fowrap {
+  display: grid;
+  grid-template-columns: 192px minmax(0, 1fr);
+  max-width: 1220px;
+  margin: auto;
+  gap: 32px;
+  padding: 28px 3% 100px;
+}
+.fo main {
+  display: block;
+  padding: 0;
+  margin: 0;
+  width: auto;
+  background: none;
+  height: auto;
+  overflow: visible;
+}
+.fo nav {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  flex-direction: column;
+  align-items: stretch;
+}
+.fo button,
+.fo input,
+.fo select,
+.fo textarea {
+  background: #f3f6ef;
+  color: var(--leaf);
+  font: inherit;
+  font-weight: 600;
+  padding: 11px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  min-height: 44px;
+  white-space: normal;
+}
+.fo button:hover,
+.fo button.selected {
+  background: #dfeddc;
+  border-color: #8bad89;
+}
+.fo button:focus-visible,
+.fo :focus-visible {
+  outline: 3px solid #4784b7;
+  outline-offset: 2px;
+}
+.fo nav button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: transparent;
+  text-align: left;
+}
+.fo nav svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.fo button.primary {
+  background: var(--leaf);
+  color: white;
+}
+.fo button.primary:hover {
+  background: #173e30;
+}
+.fo h1,
+.fo h2,
+.fo h3,
+.fo p {
+  margin: 0 0 12px;
+  color: inherit;
+  line-height: 1.35;
+}
+.fo h1 {
+  font:
+    normal 34px Georgia,
+    serif;
+  color: var(--leaf);
+  flex: 1;
+  margin: 0;
+}
+.fo h2 {
+  font-size: 19px;
+  font-weight: 600;
+}
+.fo h3 {
+  font-size: 25px;
+}
+.fo .banner {
+  background:
+    linear-gradient(90deg, #0c321eed, transparent),
+    url("../admin/assets/238_10528_imgFieldOfficerInspectingCrops.png") center
+      45% / cover;
+  border-radius: 16px;
+  color: white;
+  padding: 36px 5%;
+  margin: 18px 0;
+}
+.fo .banner b {
+  display: block;
+  font-size: 24px;
+}
+.fo article,
+.fo .record,
+.fo .metrics button {
+  background: white;
+  border: 1px solid #dfe6db;
+  border-radius: 14px;
+  padding: 22px;
+  margin: 16px 0;
+  box-shadow: 0 2px 5px #14372606;
+  text-align: left;
+}
+.fo .grid,
+.fo .metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.fo .grid article,
+.fo .record,
+.fo .metrics button {
+  margin: 0;
+}
+.fo .metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+.fo .metrics button {
+  font-size: 13px;
+}
+.fo .metrics b {
+  display: block;
+  font-size: 29px;
+}
+.fo .line {
+  width: 100%;
+  margin: 6px 0;
+}
+.fo small,
+.fo label {
+  display: block;
+  font-size: 13px;
+  color: #526758;
+}
+.fo label {
+  margin: 8px 0;
+  font-weight: 600;
+}
+.fo input:not([type="checkbox"]),
+.fo select,
+.fo textarea {
+  width: 100%;
+  background: #fafbf7;
+  border-color: #cbd8ca;
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 6px;
+  cursor: auto;
+  padding: 10px;
+}
+.fo .row input {
+  flex: 1;
+  min-width: 130px;
+}
+.fo .row {
+  margin: 10px 0;
+}
+.fo textarea {
+  min-height: 105px;
+}
+.fo .wide {
+  grid-column: 1/-1;
+}
+.fo figure {
+  margin: 12px 0;
+}
+.fo img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 10px;
+}
+.fo [role="alert"],
+.fo .success {
+  background: #e1efda;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.fo [role="alert"] {
+  background: #fce5dc;
+  color: #922c20;
+}
+@media (max-width: 850px) {
+  .fo .fowrap {
+    display: block;
+    padding: 10px 4% 110px;
+  }
+  .fo nav {
+    position: fixed;
+    inset: auto 0 0;
+    background: white;
+    border-top: 1px solid #dde5d9;
+    flex-direction: row;
+    gap: 0;
+    z-index: 100;
+    padding: 6px 1% calc(6px + env(safe-area-inset-bottom));
+  }
+  .fo nav button {
+    flex: 1;
+    flex-direction: column;
+    font-size: 11px;
+    gap: 3px;
+    padding: 6px 0;
+    justify-content: center;
+  }
+  .fo nav .desktop {
+    display: none;
+  }
+  .fo .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .fo .grid {
+    grid-template-columns: 1fr;
+  }
+  .fo .fohead {
+    padding: 10px 4%;
+    gap: 4px;
+  }
+  .fohead strong {
+    font-size: 18px;
+    gap: 3px;
+  }
+  .fo .fohead small {
+    font-size: 10px;
+  }
+  .fo button {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+  .fo .metrics button,
+  .fo article,
+  .fo .record {
+    padding: 14px;
+  }
+  .fo h1 {
+    font-size: 27px;
+  }
+  .fo .banner {
+    padding: 22px 15px;
+  }
+  .fo .banner b {
+    font-size: 19px;
+  }
+  .fo .banner span {
+    font-size: 13px;
+  }
+}
+
+field-workspace:empty::before {
+  content: "Loading field workspace…";
+  display: block;
+  padding: 2rem;
+  color: var(--kk-green);
+}
+.fo .record {
+  width: 100%;
+}
+.fo .practice,
+.fo h3 {
+  margin-top: 1.2rem;
+}
+.fo .practice {
+  padding-top: 12px;
+  border-top: 1px solid var(--kk-line);
+}
+.fo .practice h3,
+.fo article h3 {
+  font-size: 18px;
+}
+.fo .insights span {
+  background: #f3f7ef;
+  border-radius: 10px;
+  padding: 12px;
+}
+.fo .insights b {
+  display: block;
+  color: var(--leaf);
+  font-size: 21px;
+}
+.fo fieldset {
+  border: 1px solid var(--kk-line);
+  border-radius: 10px;
+}
+.fo input[type="radio"] {
+  width: auto;
+  min-height: auto;
+  vertical-align: middle;
+}
+.fo table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 13px;
+  border-collapse: collapse;
+}
+.fo th,
+.fo td {
+  padding: 6px;
+  border-bottom: 1px solid var(--kk-line);
+  text-align: left;
+}
+.fo td:nth-child(2),
+.fo th:nth-child(2) {
+  width: 38%;
+}
+.fo dialog {
+  border: 0;
+  border-radius: 16px;
+  width: min(90vw, 410px);
+  color: var(--leaf);
+  padding: 28px;
+  text-align: center;
+}
+.fo dialog::backdrop {
+  background: #143c2eb8;
+}
+.fo :disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+.fo [role="alert"] {
+  position: sticky;
+  bottom: 85px;
+  z-index: 3;
+}
+.fo h1:focus {
+  outline: none;
+}
+.fo input:invalid:focus,
+.fo textarea:invalid:focus {
+  border-color: #ab332b;
+}

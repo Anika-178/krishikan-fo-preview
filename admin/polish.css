@@ -1,0 +1,33 @@
+@font-face{font-family:Inter;src:url(assets/Inter.ttf)}
+[ng-cloak]{display:none}
+.admin-figma{font:14px/1.5 Inter,Arial,sans-serif;--kk-muted:#536652;--kk-green:#155938;--kk-bg:#f7f8f1}
+.admin-figma .kk-content{margin:auto;margin-top:0}
+.admin-figma .kk-sidebar{position:sticky;top:0;align-self:start;height:100vh;overflow:auto}
+.admin-figma .kk-header{position:sticky;top:0;grid-area:1/1;height:96px}
+.admin-figma .kk-nav-item{margin:4px 0;min-height:38px}
+.admin-figma .kk-btn,.tile,.kk-nav-item,.admin-image-card{transition:transform .18s ease,background-color .18s,box-shadow .18s,border-color .18s;touch-action:manipulation}
+.admin-figma .kk-primary{background:linear-gradient(#287047,#145533);box-shadow:inset 0 1px 0 #ffffff47,0 2px 3px #05251326}
+.admin-figma .kk-secondary{color:#175638;box-shadow:inset 0 1px white,0 2px 4px #0e472012;background:white}
+.admin-figma .admin-image-card{padding:23px;gap:14px;min-height:174px;background:white}
+.admin-figma .admin-card-grid{row-gap:24px}
+.admin-image-card .kk-btn:after{content:'';position:absolute;inset:0}
+.admin-figma .admin-image-card .kk-btn{position:static;min-width:min(160px,100%)}
+.admin-image-card:after{background:linear-gradient(96deg,white 4%,#fffffff7 31%,#ffffffc4 50%,transparent 90%)}
+.admin-art-shade:after{background:linear-gradient(105deg,#0a3325db,#102f2144)}
+.admin-image-card h3{font-size:18px;font-weight:600;max-width:100%;line-height:1.5}
+.admin-image-card img{transition:transform .4s}
+.admin-figma .kk-card,.workflow-panel,.admin-figma .kk-field input,.admin-figma .kk-field select{background:white}
+.admin-figma .kk-field :is(input,select):focus{border-color:#187442;box-shadow:0 0 0 4px #25855018}
+.admin-figma .kk-table tbody tr:hover{background:#eef6ed}
+.admin-figma .kk-page-header h1{font-weight:600}
+.hero{background-image:linear-gradient(93deg,#004830 1%,#024c39cf 36%,transparent 88%),url(india/3.jpeg);background-position:center 56%;min-height:216px}
+.hero h1{letter-spacing:-1px}
+.crumbs{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.crumbs button{min-height:44px}
+.hint{background:#e5eddf;padding:18px 22px;border-radius:14px;margin:22px 0;color:#29553a}
+.heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}
+.heat div{padding:20px;border-radius:12px}
+@media(hover:hover){.admin-image-card:hover img{transform:scale(1.045)}.admin-image-card:hover,.tile:hover{box-shadow:0 9px 24px #16442920;border-color:#9aba9c}.kk-btn:enabled:hover{transform:translateY(-2px);box-shadow:0 5px 12px #194d3324}.admin-image-card .kk-btn:hover{transform:none}.admin-image-card:focus-within{outline:3px solid #20764a}}
+.admin-figma button:enabled:active,.admin-image-card:active{transform:scale(.985);box-shadow:inset 0 2px 5px #142e2426}
+@media(max-width:800px){.admin-figma .kk-sidebar{position:fixed;height:auto}.admin-figma .kk-header{height:64px}.admin-figma .kk-nav-item,.kk-link{min-height:44px}.admin-figma .kk-actions{flex-wrap:wrap}.admin-figma .kk-content{padding-bottom:48px}.admin-figma .kk-header{z-index:6}.admin-figma .admin-card-grid{gap:14px}}
+@media(prefers-reduced-motion:reduce){.admin-figma *{transition:none!important;transform:none!important}}

@@ -1,0 +1,45 @@
+.gate,.workspace-demo{color:#183e2f;font:14px/1.5 Inter,Arial,sans-serif;background:#fbfaf5}
+.gate{display:grid;grid-template-columns:51.5% 1fr;min-height:100vh;min-height:100dvh}
+.story{background:#07495a url(assets/login-story.png) center/100% 100% no-repeat;position:sticky;top:0;height:100vh}
+.gate-side{display:flex;flex-direction:column;padding:24px 6%;background:radial-gradient(ellipse at 75% 12%,#f3f6e9,transparent 35%)}
+.gate-tools,.gate-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gate-tools{justify-content:flex-end;font-size:12px;gap:18px}
+.gate-tools span{border:1px solid #dee5db;padding:6px 14px;border-radius:24px;background:white}
+.login-panel{margin:auto;width:min(100%,460px);padding:20px 0}
+.wordmark{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:1px}
+.wordmark small{display:block;color:#697d6a;font-size:11px;font-weight:400;letter-spacing:0}
+.wordmark img{background:#e7efdf;border-radius:12px;width:44px;padding:10px}
+.kicker{display:block;font-size:10px;letter-spacing:2px;color:#427e4d;margin:34px 0 10px}
+.kicker:before{content:"";display:inline-block;background:#78a760;width:7px;height:7px;border-radius:50%;margin-right:8px}
+.gate h1,.role-photo h1{font:normal clamp(40px,4vw,64px)/1.08 Georgia,serif;letter-spacing:-.055em;margin:0;outline:none}
+.gate p,.workspace-demo p{color:#617365;margin:10px 0 20px;line-height:1.6}
+.gate button,.workspace-demo button,.exit-demo{cursor:pointer;font:600 13px Inter,Arial,sans-serif;color:#246448;border:none;background:none;padding:9px 0;transition:background .18s,transform .18s}
+.gate button:hover,.workspace-demo button:hover,.exit-demo:hover{text-decoration:underline}
+.gate button:focus-visible,.workspace-demo button:focus-visible,.exit-demo:focus-visible{outline:3px solid #669b70;outline-offset:3px}
+.gate fieldset{border:0;padding:0;margin:0;min-width:0}
+.gate label,.workspace-demo label{font-size:13px;font-weight:600;display:block}
+.login-field{display:flex;align-items:center;gap:12px;color:#587465;border:1px solid #d6dfd5;background:white;padding:0 16px;min-height:54px;border-radius:11px;margin:8px 0 16px}
+.login-field:focus-within{border-color:#337856;box-shadow:0 0 0 3px #33785618}
+.login-field svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;display:block;flex-shrink:0}
+.gate .login-field input{border:none;width:100%;min-width:0;outline:none;box-shadow:none;background:none;font:400 16px Inter,Arial,sans-serif;color:#153c2d;padding:10px 0}
+.gate-row label{display:flex;gap:7px;align-items:center;font-weight:400}
+.gate-row input{accent-color:#215739;margin:0;width:16px;height:16px}
+.gate .go,.workspace-demo .go{display:block;background:#20583c;color:white;border-radius:11px;margin:14px 0;width:100%;padding:17px;font-size:15px;box-shadow:0 6px 15px #132f1e19}
+.gate .go:hover,.workspace-demo .go:hover{background:#123e2b;text-decoration:none}
+.gate button:active,.workspace-demo button:active{transform:scale(.98)}
+.gate .go span{margin-left:10px}
+.gate .tip,.gate p.gate-error,.workspace-demo p.gate-error{padding:12px;border-radius:10px;background:#edf3e6;margin:12px 0;color:#224930}
+.gate p.gate-error,.workspace-demo p.gate-error{background:#fff0e6;color:#8e3218}
+.examples{font-size:12px;margin-top:14px;color:#506b5a}
+.examples div,.workspace-demo nav{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.examples button,.workspace-demo nav button{background:white;border:1px solid #d5dfd4;padding:11px 6px;border-radius:10px;flex:auto}
+.examples button.chosen,.workspace-demo nav button.chosen{border-color:#398453;background:#e6f2e4}
+.gate footer{text-align:center;font-size:12px;color:#586e5c;padding:16px 0 0;border-top:1px solid #dfe6da}
+.exit-demo{display:block;margin:12px 8px;padding:10px 16px;background:#eff5ec;border-radius:8px}
+.workspace-demo{max-width:900px;margin:auto;padding:24px;min-height:100vh}
+.role-photo{background:linear-gradient(90deg,#063424ee,transparent),url(india/3.jpeg) center/cover;color:white;padding:48px 24px;margin:24px 0;border-radius:18px}
+.workspace-demo article{background:white;padding:24px;border-radius:16px;margin-top:24px}
+.workspace-demo textarea{display:block;width:100%;border:1px solid #bed2bd;border-radius:10px;padding:12px;font:16px Inter,Arial,sans-serif;margin:10px 0}
+@media(min-aspect-ratio:19/10){.story{background-size:cover;background-position:center 75%}}
+@media(max-width:930px),(max-aspect-ratio:1/1){.gate{display:block}.story{display:none}.gate-side{min-height:100dvh;padding:16px 6%;background:linear-gradient(#13382955,#183b2433) top/100% 108px no-repeat,url(india/3.jpeg) center 54%/cover no-repeat;background-size:100% 108px,100% auto;background-position:top,center -12vw;background-color:#fbfaf5;isolation:isolate;position:relative}.gate-side:before{content:"";position:absolute;inset:108px 0 0;background:#fbfaf5;z-index:-1;border-radius:22px 22px 0 0}.gate-tools{height:92px;align-items:start}.gate-tools button{color:white;text-shadow:0 1px 4px #13271e;background:#173f30bb;border-radius:24px;padding:8px 13px}.login-panel{padding:20px 0}.kicker{margin-top:22px}.gate-row button,.gate-row label{font-size:12px}.workspace-demo{padding:16px}}
+@media(prefers-reduced-motion:reduce){.gate button,.workspace-demo button{transition:none}}

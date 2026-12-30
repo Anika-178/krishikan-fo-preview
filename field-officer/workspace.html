@@ -1,0 +1,824 @@
+<div class="fo" ng-init="f=$ctrl">
+  <script type="text/ng-template" id="fo-fields">
+    <label ng-repeat="a in fields" ng-if="!(obj===f.m&&a.key==='type')" ng-class="{wide:a.type==='textarea'}">{{a.label}}{{required&&!a.optional?' *':''}}
+    <select ng-disabled="obj===f.m&&f.locked(a)" ng-if="a.type==='select'" ng-model="obj[a.key]" ng-change="f.changed(a,obj)" ng-options="o[0] as o[1] for o in f.options(a,obj)" ng-required="required&&!a.optional"><option value="">{{required?'Select':'All'}}</option></select>
+    <textarea ng-if="a.type==='textarea'" ng-model="obj[a.key]" ng-required="required&&!a.optional" maxlength="1500"></textarea>
+    <input ng-if="a.type!=='select'&&a.type!=='textarea'" fo-value type="{{a.type}}" ng-model="obj[a.key]" ng-required="required&&!a.optional" ng-attr-pattern="{{a.key==='mobile'?'[0-9]{10}':a.key==='pin'?'[0-9]{6}':undefined}}" ng-attr-min="{{a.type==='number'?0.01:undefined}}" step="any" maxlength="100">
+    </label>
+  </script>
+  <div class="fohead">
+    <strong
+      ><svg width="30" height="26" viewBox="0 0 32 28" aria-hidden="true">
+        <path fill="#87ae46" d="M3 19Q2 1 29 2Q26 24 6 22L24 6Z" />
+        <path fill="#245b48" d="M0 27Q9 12 30 12Q13 17 0 27" /></svg
+      >Krishikan</strong
+    ><small>DEMO · Local only</small
+    ><button ng-disabled="f.busy||f.pending" ng-click="f.logout()">
+      Sign out
+    </button>
+  </div>
+  <div class="fowrap">
+    <nav>
+      <button
+        ng-repeat="n in f.nav"
+        ng-class="{selected:f.k===n}"
+        ng-disabled="!f.ready||f.busy||f.pending"
+        ng-click="f.go(n)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            ng-attr-d="{{['M3 10L12 3L21 10V21H15V14H9V21H3Z','M3 21L17 7M6 18Q0 3 21 3Q22 23 6 18Z','M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M8 15L11 18L16 13','M5 3H19V21H5ZM9 8H15M9 12H15M9 16H13','M4 6H20M4 12H20M4 18H20'][$index]}}"
+          /></svg
+        >{{['Home','Crop Cycles','Field Ops','Reports','More'][$index]}}</button
+      ><button class="desktop" ng-click="f.go('farmers')">Farmers</button
+      ><button class="desktop" ng-click="f.go('pop')">View POP</button>
+    </nav>
+    <article ng-if="!f.ready">
+      <p role="status">
+        {{f.loadError?'Local data is unavailable. Check browser storage and
+        retry.':'Loading demo records…'}}
+      </p>
+      <button ng-if="f.loadError" ng-click="f.load()">Retry</button>
+    </article>
+    <main ng-if="f.ready" ng-repeat="view in [f.view] track by view">
+      <div class="row">
+        <button ng-if="f.item||f.edit||f.k!=='home'" ng-click="f.back()">
+          ‹ Back
+        </button>
+        <h1 tabindex="-1">{{f.title}}</h1>
+      </div>
+      <p class="success" role="status" ng-if="f.message">{{f.message}}</p>
+      <div ng-if="f.k==='home'||(f.list&&!f.item&&!f.edit)" class="banner">
+        <b>{{f.k==='home'?'Welcome, Demo Field Officer':f.titles[f.k]}}</b
+        ><span
+          >{{f.k==='home'?'Prakasam · Andhra Pradesh':'Manage field operations
+          and crop progress'}}</span
+        >
+      </div>
+      <section ng-if="f.k==='home'">
+        <article>
+          <div class="row">
+            <input
+              type="search"
+              ng-model="f.searchText"
+              aria-label="Find crop cycles"
+              placeholder="Crop cycle, farmer or village"
+            /><button ng-click="f.applySearch()">Search cycles</button>
+          </div>
+          <div class="row">
+            <button
+              ng-repeat="s in ['All','Active','Inactive']"
+              ng-click="f.homeStatus=s==='All'?'':s;f.applySearch()"
+            >
+              {{s}}
+            </button>
+          </div>
+        </article>
+        <div class="metrics">
+          <button
+            ng-repeat="n in ['farmers','cycles','visits','reports']"
+            ng-click="f.metric(n)"
+          >
+            {{['Assigned farmers','Active cycles','Pending visits','Field
+            reports'][$index]}}<b
+              >{{[f.db.farmers.length,f.active().length,f.next().length,f.db.reports.length][$index]}}</b
+            >
+          </button>
+        </div>
+        <div class="grid">
+          <article>
+            <h2>Upcoming visits</h2>
+            <button
+              class="line"
+              ng-repeat="x in f.next() | limitTo:3"
+              ng-click="f.go('visits',x.id)"
+            >
+              {{f.label(x)}} <small>{{x.date}} · {{x.time}} ›</small>
+            </button>
+            <p ng-if="!f.next().length">No pending visits</p>
+          </article>
+          <article>
+            <h2>Field conditions</h2>
+            <h3>28°C · Partly cloudy</h3>
+            <div class="grid insights">
+              <span>Weather reports <b>12</b></span
+              ><span>Soil tests <b>8</b></span
+              ><span>Active villages <b>3</b></span
+              ><span>Tests pending <b>3</b></span
+              ><span>Weather alerts <b>2</b></span
+              ><span>Average <b>28°C</b></span>
+            </div>
+            <p>
+              Sample forecast · Afternoon showers possible. Review irrigation
+              plans during visits.
+            </p>
+            <button ng-click="f.go('pop')">View practices →</button>
+          </article>
+        </div>
+        <article>
+          <h2>Quick actions</h2>
+          <div class="row">
+            <button class="primary" ng-click="f.go('visits','new')">
+              + New schedule</button
+            ><button ng-click="f.go('farmers','new')">Register farmer</button
+            ><button ng-click="f.go('reports','new')">Create report</button>
+          </div>
+        </article>
+        <article>
+          <h2>Recent activity</h2>
+          <p ng-repeat="entry in f.db.log track by $index">{{entry}}</p>
+          <p>Visit completed · Ramesh Naik</p>
+        </article>
+      </section>
+      <article ng-if="f.k==='more'||f.k==='home'">
+        <h2>Navigation board</h2>
+        <button class="line" ng-repeat="n in f.links" ng-click="f.go(n)">
+          {{f.titles[n]}} <span>→</span></button
+        ><button class="line" ng-click="f.go('farmers','new')">
+          Register farmer <span>→</span>
+        </button>
+      </article>
+      <section ng-if="f.list&&!f.item&&!f.edit">
+        <article ng-if="f.k==='farmers'">
+          <h2>Farmer dashboard</h2>
+          {{f.list.length}} registered · {{f.countActive()}} with active cycles
+        </article>
+        <article ng-if="f.k==='pop'">
+          <h2>Crop details</h2>
+          <label
+            >Crop cycle<select
+              ng-model="f.selection"
+              ng-options="c as (c.name+' · '+f.owner(c).name) for c in f.db.cycles track by c.id"
+            >
+              <option value="">Select cycle</option>
+            </select></label
+          >
+          <div ng-if="f.selection">
+            <p>
+              {{f.selection.crop}} · {{f.selection.variety}} ·
+              {{f.selection.status}}
+            </p>
+            <p>
+              Soil · {{f.example(f.popFor(f.selection))[2][0]}} · Harvest ·
+              {{f.example(f.popFor(f.selection))[4][0]}} months
+            </p>
+            <button class="primary" ng-click="f.selectPop(f.selection)">
+              View POP
+            </button>
+          </div>
+        </article>
+        <article>
+          <div class="row">
+            <h2 aria-live="polite">{{results.length||0}} {{f.titles[f.k]}}</h2>
+            <button
+              class="primary"
+              ng-if="f.k!=='pop'"
+              ng-click="f.go(f.k,'new')"
+            >
+              + {{({farmers:'Register farmer',cycles:'New cycle',visits:'New
+              schedule',reports:'Create report'})[f.k]}}
+            </button>
+          </div>
+          <div class="row">
+            <input
+              type="search"
+              ng-model="f.q.search"
+              aria-label="Search"
+              placeholder="Search by name, crop or village"
+            /><button
+              ng-click="f.filter=!f.filter"
+              ng-attr-aria-expanded="{{f.filter}}"
+            >
+              Filters ▾</button
+            ><button ng-click="f.reset()">Reset</button>
+          </div>
+          <div
+            class="grid"
+            ng-if="f.filter"
+            ng-init="fields=f.filters;obj=f.q;required=false"
+            fo-fields
+          ></div>
+          <button ng-if="f.filter" ng-click="f.filter=false">
+            Apply filters</button
+          ><small ng-if="f.hasFilters()"
+            >Filters active · Results update as you type</small
+          >
+          <label
+            >Sort results<select ng-model="f.sort" ng-change="f.page=0">
+              <option value="">Default</option>
+              <option value="name">Name</option>
+              <option value="recent">Newest</option>
+            </select></label
+          >
+          <div class="row" ng-if="f.k==='cycles'">
+            <button
+              ng-repeat="s in ['All','Active','Planned','Inactive']"
+              ng-class="{primary:(f.q.status||'All')===s}"
+              ng-click="f.q.status=s==='All'?'':s"
+            >
+              {{s}}
+            </button>
+          </div>
+        </article>
+        <div class="grid">
+          <div
+            ng-repeat="x in f.list | filter:f.visible | orderBy:f.sortKey:f.sort==='recent' as results"
+            ng-if="$index>=f.page*10&&$index<(f.page+1)*10"
+          >
+            <button class="record" ng-click="f.go(f.k,x.id)">
+              <span class="row"
+                ><b>{{f.label(x)}}</b
+                ><kk-status-badge
+                  ng-if="x.status||x.health"
+                  label="{{x.status||x.health}}"
+                  tone="{{x.status==='Active'||x.health==='Healthy'?'success':'info'}}"
+                ></kk-status-badge></span
+              ><span>{{f.subtitle(x)}}</span
+              ><small ng-if="f.k==='farmers'"
+                >{{x.organizer||'Unassigned'}} · {{x.mobile}} · {{x.officer}} ·
+                {{x.kco}}</small
+              ><small ng-if="f.k==='reports'"
+                >{{f.owner(x).village}} · {{x.suggestions.length}}
+                products</small
+              ><small
+                >{{x.group||f.owner(x).name||x.season}} · #{{x.id}}　→</small
+              >
+            </button>
+            <div class="row" ng-if="f.k==='reports'">
+              <button ng-click="f.go('reports',x.id)">View</button
+              ><button ng-click="f.go('reports',x.id,'images')">Images</button
+              ><button ng-click="f.go('reports',x.id,'suggestions')">
+                Comment
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="row" ng-if="results.length>10">
+          <button ng-disabled="!f.page" ng-click="f.changePage(-1)">
+            Previous</button
+          >Page {{f.page+1}}<button
+            ng-disabled="(f.page+1)*10>=results.length"
+            ng-click="f.changePage(1)"
+          >
+            Next
+          </button>
+        </div>
+        <article ng-if="!results.length">
+          No matching records.
+          <button ng-click="f.reset()">Clear filters</button>
+        </article>
+      </section>
+      <section ng-if="f.item&&!f.edit" ng-init="x=f.item">
+        <article>
+          <div class="row">
+            <h2>{{f.titles[f.k]}} · #{{x.id}}</h2>
+            <button
+              class="primary"
+              ng-if="f.k!=='pop'&&f.k!=='farmers'&&x.status!=='Completed'&&!f.conflict"
+              ng-click="f.go(f.k,x.id,'edit')"
+            >
+              {{f.k==='visits'?'Record / edit visit':'Edit'}}
+            </button>
+          </div>
+          <p>{{f.subtitle(x)}}</p>
+          <div class="grid">
+            <div
+              ng-repeat="a in f.details"
+              ng-if="x[a.key]&&!(f.conflict&&a.key==='cycle')"
+            >
+              <small>{{a.label}}</small><strong>{{f.display(a,x)}}</strong>
+            </div>
+          </div>
+          <div ng-if="f.k==='farmers'">
+            <h3>Farm and assignment</h3>
+            <p>{{x.state}} · {{x.district}} · {{x.village}} · {{x.kco}}</p>
+            <p>
+              {{x.officer}} · {{x.organizer||'Organizer unassigned'}} ·
+              {{x.group}}
+            </p>
+            <fo-family></fo-family>
+            <p>Farmer editing is awaiting approval.</p>
+          </div>
+          <div ng-if="f.k==='cycles'">
+            <p>
+              {{x.state||f.owner(x).state}} ·
+              {{x.district||f.owner(x).district}} ·
+              {{x.block||f.owner(x).village}}
+            </p>
+            <p>
+              Additional varieties · {{x.extra||'None'}}<br />Senior officers ·
+              {{x.senior||'None'}}<br />POP · {{f.popFor(x).name}}
+              {{f.popFor(x).variety}}
+            </p>
+            <p>
+              Weather data · {{x.weather||'No'}}
+              <span ng-if="x.weather==='Yes'"
+                >{{x.weatherStart}} – {{x.weatherEnd}}</span
+              >
+            </p>
+            <p ng-repeat="y in x.yards">
+              Drying yard · {{y.name}} · {{y.village}}
+            </p>
+            <p ng-repeat="w in x.warehouses">Warehouse · {{w}}</p>
+          </div>
+          <div ng-if="f.k==='visits'">
+            <p>
+              End date · {{x.until||x.date}} · Created by {{x.creator||'Demo
+              Field Officer'}}
+            </p>
+            <p ng-if="x.status==='Completed'">Completed visits are locked.</p>
+            <p ng-if="x.submitted">
+              Submitted locally · {{x.submitted|date:'medium'}}. No server
+              acknowledgement.
+            </p>
+          </div>
+          <div ng-if="f.k==='reports'&&!f.conflict">
+            <h3>Farmer and farmland</h3>
+            <p>
+              {{f.owner(x).name}} · {{f.owner(x).mobile}} ·
+              {{f.owner(x).village}}<br />Plot reference · {{f.cycle(x).farm}} ·
+              {{f.cycle(x).acres}} acres
+            </p>
+            <div class="row">
+              <button ng-click="f.go('reports',x.id,'images')">
+                Images &amp; resources</button
+              ><button ng-click="f.go('reports',x.id,'suggestions')">
+                Product suggestions
+              </button>
+            </div>
+            <h3>{{x.task||'Crop inspection'}} · {{x.date}}</h3>
+            <fo-products></fo-products>
+            <p>No unknown products recorded.</p>
+            <p ng-if="x.reportName">{{x.reportName}} · {{x.reportStatus}}</p>
+          </div>
+          <div class="grid">
+            <figure ng-repeat="pic in x.images">
+              <img ng-src="{{pic.url}}" alt="{{pic.name}}" />
+              <figcaption>{{pic.name}}</figcaption>
+            </figure>
+          </div>
+          <p ng-repeat="file in x.documents">
+            <button ng-if="file.pdf" ng-click="f.previewPDF(file)">
+              Preview {{file.name}}</button
+            ><img ng-if="!file.pdf" ng-src="{{file.url}}" alt="{{file.name}}" />
+          </p>
+          <div class="row">
+            <button ng-if="f.owner(x)" ng-click="f.go('farmers',f.owner(x).id)">
+              Farmer profile →</button
+            ><button
+              ng-if="x.cycle&&!f.conflict"
+              ng-click="f.go('cycles',x.cycle)"
+            >
+              Crop cycle →</button
+            ><button ng-if="x.crop" ng-click="f.go('pop',f.popFor(x).id)">
+              View POP →</button
+            ><button ng-if="x.crop" ng-click="f.go('visits','new',x.id)">
+              Schedule visit</button
+            ><button
+              ng-if="!f.conflict&&(x.crop||f.k==='visits')"
+              ng-click="f.go('reports','new',x.cycle||x.id)"
+            >
+              Create report
+            </button>
+          </div>
+        </article>
+        <article ng-if="f.k==='farmers'">
+          <h2>Farm · {{x.farm}} · {{x.acres}} acres</h2>
+          <button
+            class="line"
+            ng-repeat="c in f.related(x)"
+            ng-click="f.go('cycles',c.id)"
+          >
+            {{c.name}} <span>{{c.status}} ›</span></button
+          ><button ng-click="f.go('cycles','new',x.id)">+ Add cycle</button>
+        </article>
+        <article ng-if="f.k==='pop'">
+          <h2>Package of Practices · {{x.season}}</h2>
+          <p>
+            Illustrative stages for demo use only · Active · {{x.variety}} ·
+            Flood irrigation
+          </p>
+          <h3>POP summary</h3>
+          <p>
+            Expected harvest · {{f.practice[0][2]}} quintals/acre<br />Expected
+            income · ₹{{f.income|number:0}}<br />Expected expenditure ·
+            ₹{{f.income*0.4|number:0}}<br />Duration · {{f.practice[4][0]}}
+            months
+          </p>
+          <div class="row">
+            <button
+              ng-repeat="s in x.stages"
+              ng-class="{primary:$index===f.stage}"
+              ng-click="f.stage=$index"
+            >
+              {{s.day}}
+            </button>
+          </div>
+          <h3>{{x.stages[f.stage].stage}}</h3>
+          <p>{{x.stages[f.stage].activity}}</p>
+          <p>Suggested equipment · {{x.stages[f.stage].product}}</p>
+          <button ng-click="f.go('pop',x.id%4+1)">Next crop →</button>
+        </article>
+        <div
+          ng-if="f.k==='pop'||(f.k==='reports'&&x.practice)"
+          ng-init="values=f.k==='pop'?f.practice:x.practice"
+        >
+          <article ng-repeat="g in f.groups">
+            <h2>{{g[0]}}</h2>
+            <div class="grid" ng-init="row=values[$index]">
+              <div ng-repeat="label in g[1]">
+                <small>{{label}}</small>{{row[$index]}}
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <form ng-if="f.edit" ng-submit="f.save()">
+        <article ng-repeat="part in f.sections" ng-if="$index===f.step">
+          <small ng-if="f.k==='farmers'">Step {{f.step+1}} of 6</small>
+          <h2>
+            {{f.mode?f.label(f.item)+' · #'+f.item.id:f.k==='reports'?'1. Basic
+            report information':part[0]}}
+          </h2>
+          <p ng-if="f.mode">
+            {{f.item.date}} · {{f.item.health}} · {{f.cycle(f.item).name}}
+          </p>
+          <p>Demo only · Use synthetic data and files. * Required</p>
+          <div
+            class="grid"
+            ng-if="!f.mode"
+            ng-init="fields=part.slice(1);obj=f.m;required=true"
+            fo-fields
+          ></div>
+          <div ng-if="f.step===1">
+            <div
+              class="grid"
+              ng-init="fields=f.familyFields;obj=f.member;required=false"
+              fo-fields
+            ></div>
+            <button type="button" ng-click="f.addMember()">
+              {{f.memberIndex!=null?'Update member':'+ Add family member'}}
+            </button>
+            <button type="button" ng-click="f.clearMember()">
+              Clear member fields
+            </button>
+            <p ng-repeat="r in f.m.family">
+              {{r.name}} · {{r.relation}} · Nominee {{r.nominee}}
+              <button
+                type="button"
+                ng-disabled="f.memberIndex!=null"
+                ng-click="f.editMember($index)"
+              >
+                Edit member
+              </button>
+              <button
+                type="button"
+                ng-disabled="f.memberIndex!=null"
+                ng-click="f.m.family.splice($index,1)"
+              >
+                Remove
+              </button>
+            </p>
+          </div>
+          <div ng-if="f.step===3">
+            <label ng-repeat="jet in ['Flood jet','Flat fan','Hollow cone']"
+              ><input type="checkbox" ng-model="f.m[jet]" /> {{jet}}</label
+            >
+          </div>
+          <div ng-if="f.step===5" ng-init="x=f.m">
+            <fo-family></fo-family>
+            <p ng-repeat="a in f.details" ng-if="f.m[a.key]">
+              {{a.label}} · {{f.m[a.key]}}
+            </p>
+            <p>
+              {{f.m.family.length}} family members · {{f.m.images.length}}
+              photos · {{f.m.documents.length}} documents
+            </p>
+          </div>
+          <div ng-if="f.k==='reports'&&!f.mode&&f.m.cycle">
+            <label
+              >Report name<input
+                required
+                pattern=".*\S.*"
+                ng-model="f.m.reportName" /></label
+            ><label
+              >Report status<select ng-model="f.m.reportStatus">
+                <option>Active</option>
+                <option>Closed</option>
+              </select></label
+            ><label
+              >Task<input ng-model="f.m.task" placeholder="Crop inspection"
+            /></label>
+            <p>
+              Illustrative values from the selected POP. Review each section
+              before saving.
+            </p>
+            <section
+              class="practice"
+              ng-repeat="g in f.groups"
+              ng-init="idx=$index"
+            >
+              <h3>{{idx+2}}. {{g[0]}}</h3>
+              <div class="grid">
+                <label ng-repeat="label in g[1]"
+                  >{{label}} *<input
+                    ng-if="!f.numeric(idx,$index)"
+                    required
+                    maxlength="180"
+                    pattern=".*\S.*"
+                    ng-model="f.m.practice[idx][$index]" /><input
+                    ng-if="f.numeric(idx,$index)"
+                    type="number"
+                    min="0"
+                    step="any"
+                    required
+                    ng-model="f.m.practice[idx][$index]"
+                /></label>
+              </div>
+            </section>
+          </div>
+          <p
+            ng-if="f.m.farmer&&!f.m.cycle&&f.k!=='cycles'&&!f.related(f.find('farmers',f.m.farmer)).length"
+          >
+            This farmer needs a crop cycle first. Open their profile to add one.
+          </p>
+          <div ng-if="f.k==='visits'">
+            <fieldset>
+              <legend>Schedule type *</legend>
+              <label ng-repeat="kind in ['Visit based','Task based']"
+                ><input
+                  type="radio"
+                  name="scheduleType"
+                  required
+                  ng-model="f.m.type"
+                  ng-value="kind"
+                />
+                {{kind}}</label
+              >
+            </fieldset>
+            <p>
+              Created by {{f.m.creator}} · POP
+              {{f.popFor(f.cycle(f.m)).name||'Select a crop cycle'}}
+            </p>
+            <div
+              ng-init="fields=[{type:'date',label:'End date',key:'until'}];required=true;obj=f.m"
+              fo-fields
+            ></div>
+            <p ng-if="f.m.status==='Completed'">
+              Save submits this visit on this device only and locks further
+              changes. No backend acknowledgement.
+            </p>
+          </div>
+          <p ng-if="f.m.cycle">
+            Farm · {{f.cycle(f.m).farm}} · {{f.cycle(f.m).crop}} ·
+            {{f.cycle(f.m).variety}}
+          </p>
+          <p ng-if="f.k==='visits'">
+            Provisional visit documentation · Select Completed and enter
+            observations to finish.
+          </p>
+          <div
+            ng-if="f.step===4||(f.k==='reports'&&f.mode!=='suggestions')||f.k==='visits'"
+          >
+            <label
+              >{{f.step===4?'Profile photo · choose again to replace':'Photos'}}
+              · JPG or PNG up to {{f.k==='reports'?'10 MB':'500 KB'}}<input
+                type="file"
+                accept="image/jpeg,image/png"
+                fo-file="f.m.images"
+                fail="f.error=message"
+            /></label>
+            <label ng-if="f.step===4"
+              >Documents · PDF or photo up to 500 KB<input
+                type="file"
+                accept="application/pdf,image/jpeg,image/png"
+                fo-file="f.m.documents"
+                fail="f.error=message"
+            /></label>
+            <div ng-repeat="files in [f.m.images,f.m.documents]">
+              <figure ng-repeat="pic in files">
+                <button
+                  type="button"
+                  ng-if="pic.pdf"
+                  ng-click="f.previewPDF(pic)"
+                >
+                  Preview PDF</button
+                ><img
+                  ng-if="!pic.pdf"
+                  ng-src="{{pic.url}}"
+                  alt="{{pic.name}}"
+                />
+                <figcaption>
+                  {{pic.name}}
+                  <button type="button" ng-click="files.splice($index,1)">
+                    Remove
+                  </button>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div ng-if="f.k==='cycles'">
+            <p ng-if="f.item">
+              Farmer assignment is locked to protect historical records. Linked
+              crops cannot be changed.
+            </p>
+            <h3>Assignment and practices</h3>
+            <small
+              >Provisional demo · Additional varieties and senior assignments
+              await approval.</small
+            >
+            <div class="grid">
+              <label
+                >POP *<select
+                  required
+                  ng-model="f.m.popId"
+                  ng-options="p.id as (p.name+' · '+p.variety) for p in f.db.pop | filter:{name:f.m.crop}:true"
+                >
+                  <option value="">Choose a crop first</option>
+                </select></label
+              >
+              <label
+                >Additional varieties<input
+                  ng-model="f.m.extra"
+                  placeholder="Separate varieties with commas"
+              /></label>
+              <label
+                >Senior field officers<input
+                  ng-model="f.m.senior"
+                  placeholder="None assigned · demo names only"
+              /></label>
+              <label
+                >State<input required ng-model="f.m.state" pattern=".*\S.*"
+              /></label>
+              <label
+                >District<input
+                  required
+                  ng-model="f.m.district"
+                  pattern=".*\S.*"
+              /></label>
+              <label
+                >Block<input required ng-model="f.m.block" pattern=".*\S.*"
+              /></label>
+            </div>
+            <h3>Weather details</h3>
+            <label
+              >Weather data collection<select ng-model="f.m.weather">
+                <option>Yes</option>
+                <option>No</option>
+              </select></label
+            >
+            <div ng-if="f.m.weather==='Yes'">
+              <div
+                class="grid"
+                ng-init="fields=[{type:'date',label:'Weather start',key:'weatherStart'},{type:'date',label:'Weather end',key:'weatherEnd'}];obj=f.m;required=true"
+                fo-fields
+              ></div>
+              <button type="button" ng-click="f.saveWeather()">
+                Update weather details
+              </button>
+              <p role="status">{{f.weatherNotice}}</p>
+            </div>
+            <h3>Drying yards and warehouses</h3>
+            <div class="grid">
+              <label>Yard name<input ng-model="f.yard.name" /></label
+              ><label>Yard village<input ng-model="f.yard.village" /></label>
+            </div>
+            <button type="button" ng-click="f.yardAdd()">
+              Add drying yard
+            </button>
+            <p ng-repeat="y in f.m.yards">
+              {{y.name}} · {{y.village}}
+              <button type="button" ng-click="f.m.yards.splice($index,1)">
+                Remove yard
+              </button>
+            </p>
+            <label
+              >Warehouse<select ng-model="f.warehouse">
+                <option value="">Select</option>
+                <option>Markapur depot</option>
+                <option>Dornala depot</option>
+              </select></label
+            >
+            <button type="button" ng-click="f.addWarehouse()">
+              Add warehouse
+            </button>
+            <p ng-repeat="w in f.m.warehouses">
+              {{w}}
+              <button type="button" ng-click="f.m.warehouses.splice($index,1)">
+                Remove warehouse
+              </button>
+            </p>
+          </div>
+          <div ng-if="f.k==='reports'&&f.mode!=='images'">
+            <div ng-if="f.mode==='suggestions'" ng-init="x=f.m">
+              <fo-products></fo-products>
+            </div>
+            <button type="button" ng-click="f.toggleSuggestion()">
+              {{f.showSuggestion?'Cancel suggestion':'+ Add suggestion'}}
+            </button>
+            <div ng-if="f.showSuggestion">
+              <fieldset>
+                <legend>Search product by</legend>
+                <label
+                  ><input
+                    type="radio"
+                    ng-model="f.searchMode"
+                    value="name"
+                    ng-change="f.suggestion.product=null"
+                  />
+                  Product name</label
+                ><label
+                  ><input
+                    type="radio"
+                    ng-model="f.searchMode"
+                    value="technical"
+                    ng-change="f.suggestion.product=null"
+                  />
+                  Technical name</label
+                >
+              </fieldset>
+              <label
+                >Search catalog<input
+                  type="search"
+                  ng-model="f.productQuery"
+                  ng-change="f.suggestion.product=null"
+              /></label>
+              <label
+                >Product<select
+                  required
+                  ng-model="f.suggestion.product"
+                  ng-options="o.name as (o.name+' · '+o.technical) for o in f.catalog|filter:f.matchProduct"
+                >
+                  <option value="">Choose product</option>
+                </select></label
+              >
+              <p ng-if="!(f.catalog|filter:f.matchProduct).length">
+                No matching products.
+              </p>
+              <label
+                >Quantity<input
+                  type="number"
+                  required
+                  min="1"
+                  step="1"
+                  ng-model="f.suggestion.quantity"
+              /></label>
+              <label
+                >Suggestion notes<textarea
+                  required
+                  maxlength="1500"
+                  ng-model="f.suggestion.note"
+                ></textarea>
+              </label>
+              <button
+                type="button"
+                ng-click="f.addProduct()&&f.toggleSuggestion()"
+              >
+                Add to table
+              </button>
+            </div>
+            <div ng-if="!f.mode&&f.m.suggestions.length" ng-init="x=f.m">
+              <fo-products></fo-products>
+            </div>
+            <button
+              type="button"
+              ng-repeat="s in f.m.suggestions"
+              ng-if="$index>=(f.item.suggestions.length||0)"
+              ng-click="f.m.suggestions.splice($index,1)"
+            >
+              Remove {{s.product}}
+            </button>
+          </div>
+        </article>
+        <div class="row">
+          <button type="button" ng-click="f.go(f.k,f.item.id)">Cancel</button
+          ><button type="button" ng-if="f.step" ng-click="f.step=f.step-1">
+            Previous</button
+          ><button
+            type="button"
+            ng-if="f.k==='farmers'"
+            ng-click="f.saveDraft()"
+          >
+            Save progress</button
+          ><button
+            type="submit"
+            class="primary"
+            ng-disabled="f.busy||f.pending"
+          >
+            {{f.k==='farmers'&&f.step<5?'Continue':'Save'}}
+          </button>
+        </div>
+      </form>
+      <p role="status" ng-if="f.busy||f.pending">
+        Saving or validating local files…
+      </p>
+      <dialog fo-dialog ng-if="f.notice" aria-labelledby="foNotice">
+        <h2 id="foNotice">{{f.notice}}</h2>
+        <p>Saved on this device only. No server acknowledgement.</p>
+        <button class="primary" autofocus ng-click="f.notice=''">OK</button
+        ><button aria-label="Close" ng-click="f.notice=''">×</button>
+      </dialog>
+      <p role="alert" ng-if="f.error">{{f.error}}</p>
+    </main>
+  </div>
+</div>

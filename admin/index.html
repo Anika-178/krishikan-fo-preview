@@ -1,0 +1,295 @@
+<!doctype html><html lang="en" ng-app="kkAdmin"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Krishikan | Admin &amp; Field Officer</title><link rel="stylesheet" href="../shared/krishikan-ui.css"><link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="screens.css"><link rel="stylesheet" href="access.css?v=04b26b9"><link rel="stylesheet" href="field.css"></head>
+<body class="admin-figma" ng-controller="Admin as v" ng-init="a=v.access" ng-cloak>
+<main class="gate" ng-if="!a.signed">
+ <div class="story" role="img" aria-label="Krishikan. Every field has a story."></div>
+ <div class="gate-side">
+  <div class="gate-tools"><button ng-click="a.help=!a.help" aria-expanded="{{!!a.help}}">Need help?</button><span>English</span></div>
+  <section class="login-panel">
+   <div class="wordmark"><img src="icons/sprout.svg" alt=""><div>KRISHIKAN<small>A Farmer First Company</small></div></div>
+   <p ng-if="a.help" class="tip">Choose a demo role to fill the sample credentials. Sign out to switch roles. Recovery works in this tab only.</p>
+   <b class="kicker">YOUR WORKSPACE AWAITS</b>
+   <h1 tabindex="-1">{{a.stage==='login'?'Welcome back.':a.stage==='recover'?'Recover access.':'Verify your code.'}}</h1>
+   <p>{{a.stage==='login'?'Sign in to pick up where you left off and keep good things growing.':a.stage==='recover'?'Enter a sample account to generate a demo code. No email or SMS will be sent.':'Enter the six digits below to generate a temporary demo password.'}}</p>
+   <form ng-submit="a.submit()" novalidate>
+    <fieldset ng-disabled="a.busy">
+     <label ng-if="a.stage!=='verify'">Email address or mobile number
+      <span class="login-field"><span aria-hidden="true">@</span><input autocomplete="off" ng-model="a.id" placeholder="admin@krishikan.demo" required></span>
+     </label>
+     <div ng-if="a.stage==='login'">
+      <label for="demo-pass">Password</label>
+      <div class="login-field"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+       <input id="demo-pass" type="{{a.show?'text':'password'}}" autocomplete="off" ng-model="a.password" ng-trim="false" placeholder="Demo password" required>
+       <button type="button" aria-label="{{a.show?'Hide password':'Show password'}}" ng-click="a.show=!a.show"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path ng-if="a.show" d="M3 3L21 21"/></svg></button>
+      </div>
+      <div class="gate-row"><label><input type="checkbox" ng-model="a.remember"> Remember me</label><button type="button" ng-click="a.change('recover')">Forgot password?</button></div>
+     </div>
+     <div ng-if="a.stage==='verify'">
+      <p class="tip">Demo code <strong>{{a.demoCode}}</strong> · Valid for 5 minutes</p>
+      <label>Verification code<span class="login-field"><input ng-model="a.otp" maxlength="6" inputmode="numeric" placeholder="6 digits"></span></label>
+      <button type="button" ng-click="a.issue()">Generate another code</button>
+     </div>
+     <p role="alert" ng-if="a.error" class="gate-error">{{a.error}}</p>
+     <p role="status" class="tip" ng-if="a.message">{{a.message}}</p>
+     <button class="go" type="submit">{{a.busy?'Signing in…':a.stage==='login'?'Sign in to Krishikan':a.stage==='recover'?'Generate demo code':'Reset demo password'}} <span aria-hidden="true">→</span></button>
+    </fieldset>
+   </form>
+   <button class="return" ng-if="a.stage!=='login'" ng-click="a.change('login')">← Back to sign in</button>
+   <div ng-if="a.stage!=='verify'" class="examples">
+    <strong>Fill demo credentials</strong>
+    <div><button ng-repeat="p in a.profiles" ng-click="a.fill(p)" ng-class="{chosen:a.id===p.email}">{{p.role}}</button></div>
+    <small ng-if="a.id===p.email" ng-repeat="p in a.profiles">Demo mobile · {{p.mobile}}</small>
+   </div>
+   <p ng-if="a.warning">{{a.warning}}</p>
+  </section>
+  <footer>Public demo · Use sample data only. Never enter a real password.</footer>
+ </div>
+</main>
+<field-workspace ng-if="a.signed && a.profile.role==='Field Officer'" logout="a.logout()"></field-workspace>
+<kk-app-shell ng-if="a.signed && a.profile.role==='Admin'" role="Admin" items="v.menu" active="v.navActive" on-navigate="v.go(item)" on-logout="a.logout()">
+<div ng-if="v.navActive!=='overview'" class="admin-connection">●　Local demo　　 ERA Admin</div>
+<p ng-if="v.memory" role="alert">Storage unavailable. Changes last for this session only.</p>
+<section class="home" ng-if="v.navActive==='overview'">
+  <header class="home-bar">
+    <div><small>KRISHIKAN　/　ADMIN WORKSPACE</small><h2>Your farming operations at a glance</h2></div>
+    <div class="lookup">
+      <input type="search" aria-label="Search farmers and workspaces" ng-model="v.query" ng-change="v.lookup()" ng-keydown="$event.key==='Enter' && v.found.length && v.pick(v.found[0])" placeholder="Search farmers, fields…">
+      <div ng-if="v.query" class="hits"><button ng-repeat="hit in v.found" ng-click="v.pick(hit)">{{hit.title}} <small>{{hit.group}}</small></button><p ng-if="!v.found.length">No matching farmer or workspace.</p></div>
+    </div>
+    <div class="user">ERA Admin<small>Administrator</small></div>
+  </header>
+  <div class="hero">
+    <small>KRISHIKAN　•　FARM OPERATIONS</small>
+    <h1>Grow with clarity.</h1>Connecting farmers, field teams and harvest operations.<br>
+    <button class="kk-btn kk-secondary" ng-click="v.jump('field')"><img src="icons/tractor.svg" alt="">Explore field operations →</button>
+  </div>
+  <div class="four"><div class="metric" ng-repeat="name in ['Farmland acres','Field officers','Organizers','Farmers']">
+    <img ng-src="assets/{{v.home[$index+1].image}}.png" alt="">
+    {{name}}<strong>{{[66,2,0,8][$index]}}</strong><small>SAMPLE OVERVIEW</small>
+  </div></div>
+  <h2>Quick actions</h2>
+  <div class="four"><button class="tile quick" ng-repeat="id in v.quick" ng-click="v.jump(id,$index===1?1:0)">
+    <img class="symbol" ng-src="icons/{{v.quickIcons[id]}}.svg" alt="">
+    {{['View farmers','Field visit reports','Harvest records','Stock overview'][$index]}}<small>Open workspace →</small>
+  </button></div>
+  <h2>Explore Krishikan <small>CONNECTED WORKSPACES</small></h2>
+  <div class="admin-card-grid"><button class="tile explore" ng-repeat="id in v.explore" ng-click="v.jump(id)">
+    <img class="cover" ng-src="{{v.explorePhotos[id]}}" alt="">
+    <img class="symbol" ng-src="icons/{{v.moduleIcons[id]}}.svg" alt="">
+    {{v.title(id)}}<small>{{['Field visits & monitoring','Profiles and farm histories','Payments and settlements','Readiness and check-in','Inventory management','Warehouse and transport'][$index]}}</small><span>Explore →</span>
+  </button></div>
+</section>
+<section ng-if="v.navActive!=='overview'">
+<div class="admin-breadcrumb">{{v.title(v.navActive)}}  /  {{!v.card && v.navActive==='field'?'Field Operations Dashboard':v.heading}}</div>
+<img class="emblem" alt="" ng-src="icons/{{v.moduleIcons[v.navActive]}}.svg"><kk-page-header title="{{v.heading}}"></kk-page-header>
+<section class="admin-gallery screen" ng-if="!v.card">
+  <section class="hint" ng-if="v.coming"><strong>Dashboard status</strong><p>The current application dashboard is coming soon. Open an available workspace below.</p></section>
+  <form class="panel" ng-if="v.cycleFilter||v.navActive==='prices'" ng-submit="v.filterGallery()">
+    <div class="form-grid">
+      <label class="kk-field" ng-if="v.cycleFilter">Crop Cycle*<input required ng-model="v.criteria['Crop Cycle']" list="cycles" placeholder="Select or enter value">
+        <datalist id="cycles"><option ng-repeat="cycle in v.cycles" value="{{cycle}}"></option></datalist>
+      </label>
+      <label class="kk-field" ng-if="!v.cycleFilter" ng-repeat="k in ['Crop','Crop Variety']">{{k}}*<input required ng-model="v.criteria[k]" placeholder="Select or enter value"></label>
+      <label class="kk-field" ng-if="!v.cycleFilter" ng-repeat="k in ['Start Date','End Date']">{{k}}*<input required type="date" ng-model="v.criteria[k]"></label>
+    </div>
+    <div class="buttons filters"><button class="kk-btn kk-primary">Apply filters</button><button type="button" class="kk-btn kk-secondary" ng-click="v.clearGallery()">Reset</button></div>
+    <p role="status" ng-if="v.galleryNote||v.error">{{v.error||v.galleryNote}}</p>
+  </form>
+  <h2>Workspaces</h2>
+  <div class="admin-card-grid">
+    <article class="workspace" ng-repeat="c in v.gallery">
+      <div class="workspace-image"><img ng-src="{{v.art(c)}}" ng-style="{'object-position':c.focus}" alt=""></div>
+      <div class="workspace-copy">
+        <h3>{{c.label}}</h3><p>{{c.hint}}</p>
+        <button class="kk-btn kk-secondary" aria-label="Open {{c.label}}" ng-click="v.open(c)">Open →</button>
+      </div>
+    </article>
+
+  </div>
+</section>
+<section class="screen destination" data-frame="{{v.node}}" ng-if="v.card">
+  <button ng-if="v.node!==8699" class="kk-btn kk-secondary admin-back" ng-click="v.back()">← Back to {{v.title(v.navActive)}}</button>
+  <p role="status" class="hint" ng-if="v.notice">{{v.notice}}</p>
+  <section ng-if="v.detail" class="panel">
+    <h2>{{v.detail.id}}</h2>
+    <dl class="admin-details"><div ng-repeat="(k,value) in v.detail" ng-if="k!=='Actions'"><dt>{{k}}</dt><dd>{{v.display(value)}}</dd></div></dl>
+    <div class="buttons">
+      <button class="kk-btn kk-secondary" ng-click="v.detail=null">Back</button>
+      <button class="kk-btn kk-secondary" ng-if="v.canEdit()" ng-click="v.editRecord()">Edit</button>
+      <button class="kk-btn kk-primary" ng-if="(v.node===6212||v.node===5825)&&v.detail.Status==='Pending'" ng-click="v.ask(v.detail,'Approved')">Approve locally</button>
+      <button class="kk-btn kk-secondary" ng-if="(v.node===6212||v.node===5825)&&v.detail.Status==='Pending'" ng-click="v.ask(v.detail,'Rejected')">Reject locally</button>
+      <button class="kk-btn kk-primary" ng-if="v.node===6272 && v.detail.Status==='Approved'" ng-click="v.ask(v.detail,'Processed')">Process locally</button>
+      <button class="kk-btn kk-primary" ng-if="(v.node===5825||v.node===6061) && v.detail.Status==='Approved'" ng-click="v.ask(v.detail,'Payment updated')">Update payment locally</button>
+      <button class="kk-btn kk-primary" ng-if="v.node===5888 && ['Approved','Payment updated'].includes(v.detail.Status)" ng-click="v.ask(v.detail,'Settled')">Settle locally</button>
+      <button class="kk-btn kk-primary" ng-if="v.node===8699 && v.detail.Status==='Pending'" ng-click="v.ask(v.detail,'Completed')">Complete task</button>
+    </div>
+  </section>
+  <form ng-if="v.rowEdit" class="panel" ng-submit="v.saveInline()">
+    <h2>{{v.heading}} · Local sample</h2>
+    <div class="form-grid">
+      <label class="kk-field" ng-if="v.node===7142">Name<input required ng-model="v.rowEdit.Name"></label>
+      <label class="kk-field" ng-if="v.node===7142">Crop<input required ng-model="v.rowEdit.Crop"></label>
+      <label class="kk-field" ng-if="v.node===7142">Status<select ng-model="v.rowEdit.Status"><option>Active</option><option>Inactive</option></select></label>
+      <label class="kk-field" ng-if="v.node===9139">User Access<select ng-model="v.rowEdit['User Access']"><option>Enabled</option><option>Disabled</option></select></label>
+      <label class="kk-field" ng-if="v.node===9237">Role Name<input required ng-model="v.rowEdit['Role Name']"></label>
+      <label class="kk-field" ng-if="v.node===9319">Group Name<input required ng-model="v.rowEdit['Group Name']"></label>
+      <label class="kk-field" ng-if="v.node===9319">Group Type<input required ng-model="v.rowEdit['Group Type']"></label>
+    </div>
+    <div class="buttons"><button class="kk-btn kk-primary">Save local changes</button><button type="button" class="kk-btn kk-secondary" ng-click="v.rowEdit=null">Cancel</button></div>
+  </form>
+  <div ng-if="!v.detail && !v.rowEdit" class="stack">
+    <div class="panel status" ng-if="v.frame.message">
+      <h2>{{v.frame.message.startsWith('Coming soon')?'Coming soon':'This step needs attention'}}</h2>
+      <p>{{v.frame.message}}</p>
+      <button class="kk-btn kk-secondary" ng-click="v.back()">Return to workspace</button>
+    </div>
+    <div class="stack" ng-if="v.profile">
+      <section class="panel identity">
+        <p><span class="kk-badge kk-tone-success">Active</span> Field Officer: ERA FO　•　Not Verified　•　Not Subscribed</p>
+        <h2>Era Farmer</h2><p>KKID 9　•　Farmer profile</p>
+      </section>
+      <nav aria-label="Farmer profile" class="profile-tabs"><button ng-repeat="id in v.profiles" ng-class="{selected:id===v.node}" ng-click="v.visit(id)">{{v.tabs[$index]}}</button></nav>
+      <section class="panel"><h2>{{v.tabs[v.profileIndex]}}</h2>
+        <section ng-if="v.node===3897" class="panel">
+          <h2>Results</h2>
+          <div class="scroll"><table><thead><tr><th ng-repeat="k in v.columns">{{k}}</th></tr></thead><tbody><tr ng-repeat="r in v.visible"><td ng-repeat="k in v.columns">{{r[k]}}</td></tr></tbody></table></div>
+          <div class="pager"><span>Showing 1 reference record</span><span>Rows per page  10　　 ‹　1　›</span></div>
+        </section>
+        <div ng-repeat="title in v.profileText"><strong class="profile-section">{{title}}</strong>
+          <p ng-if="v.profileIndex===0">Field activity will appear here when it is available.</p>
+          <p ng-if="[1,3,5,6].includes(v.profileIndex)">Field and value information is shown here. Personal and financial values are omitted in this prototype.</p>
+        </div>
+      </section>
+    </div>
+    <div class="panel steps" ng-if="v.layout.steps">
+      <button type="button" ng-repeat="step in v.layout.steps" ng-disabled="v.registration && $index>=v.steps.indexOf(v.node)" ng-class="{current:v.registration?v.steps[$index]===v.node:v.section===$index}" ng-click="v.sectionClick($index)">{{v.node===6481 && $index===1 && v.files.length?'Preview · '+v.files.length+' selected':step}}</button>
+    </div>
+    <div class="stack" ng-if="v.node===4296">
+      <div class="hint review"><strong>Review before submission</strong><p>Check each section and return to correct any information.</p></div>
+      <section class="panel" ng-repeat="title in v.reviewNames" ng-init="step=v.steps[$index]">
+        <h2>{{title}}</h2>
+        <p ng-if="!v.hasData(v.drafts[step])">No details entered in this prototype.</p>
+        <dl class="admin-details" ng-if="v.hasData(v.drafts[step])"><div ng-repeat="(k,x) in v.drafts[step]" ng-if="x!=null && x!==''"><dt>{{k}}</dt><dd>{{v.reviewValue(k,x)}}</dd></div></dl>
+        <button class="kk-btn kk-secondary" ng-click="v.visit(step)">Edit</button>
+      </section>
+      <button class="kk-btn kk-primary" ng-disabled="!v.drafts[3993]" ng-click="v.finish()">Submit registration</button>
+    </div>
+    <form class="stack" ng-if="v.controls.length && !v.reports.length" name="entry" ng-submit="entry.$valid && (v.edit?v.submit():v.apply())" autocomplete="off">
+      <section class="panel">
+        <h2>{{v.edit?'Enter details':'Filter records'}}</h2>
+        <div class="form-grid">
+          <div class="kk-field" ng-repeat="c in v.controls" ng-switch="c.type">
+            <label for="entry-{{$index}}">{{c.label}}</label>
+            <span ng-switch-when="date" class="date-wrap" ng-class="{blank:!v.model[c.key]}" data-format="DD / MM / YYYY"><input id="entry-{{$index}}" type="date" ng-model="v.model[c.key]" ng-required="v.required(c)" ng-change="v.changed(c.key)"></span>
+            <input ng-switch-when="number" id="entry-{{$index}}" type="number" step="any" ng-attr-min="{{c.min}}" ng-attr-max="{{c.max}}" ng-model="v.model[c.key]" ng-required="v.required(c)" placeholder="Select or enter value" ng-change="v.changed(c.key)">
+            <input ng-switch-when="tel" id="entry-{{$index}}" type="tel" maxlength="10" pattern="[6-9][0-9]{9}" title="10-digit Indian mobile number" ng-model="v.model[c.key]" ng-required="v.required(c)" placeholder="Select or enter value">
+            <input ng-switch-when="email" id="entry-{{$index}}" type="email" ng-required="v.required(c)" ng-model="v.model[c.key]" placeholder="Select or enter value">
+            <select ng-switch-when="select" id="entry-{{$index}}" ng-required="v.required(c)" ng-model="v.model[c.key]" ng-change="v.changed(c.key)" ng-options="x for x in c.options"><option value="">Select or enter value</option></select>
+            <select ng-switch-when="order" id="entry-{{$index}}" ng-model="v.model[c.key]" ng-required="v.required(c)" ng-disabled="!v.f.Customer" ng-options="r.id as (r['PO Number']||r.id) for r in v.orders()"><option value="">Select or enter value</option></select>
+            <button ng-switch-when="validate" aria-label="Validate PO Number" id="entry-{{$index}}" type="button" class="kk-btn kk-secondary" ng-click="v.validatePO()">{{v.checkedPO?'Available locally ✓':v.edit['PO Number']?'Validate PO Number':'Select or enter value'}}</button>
+            <span ng-switch-when="file" class="pick-file" title="Choose files or drop them here. Local preview only, 5 MB per file.">{{v.model[c.key]||'Select or enter value'}}<input id="entry-{{$index}}" type="file" kk-files="{{c.key}}" ng-attr-accept="{{c.key==='Documents'||c.key==='Upload Document'?'image/png,image/jpeg,image/webp,application/pdf':'image/png,image/jpeg,image/webp'}}" ng-attr-multiple="{{c.key==='Images'||c.key==='Documents'?true:undefined}}"></span>
+            <input ng-switch-default id="entry-{{$index}}" type="text" ng-model="v.model[c.key]" ng-required="v.required(c)" maxlength="{{c.limit}}" ng-attr-list="{{c.options.length?'choices-'+$index:undefined}}" ng-change="v.changed(c.key)" ng-disabled="(v.node===4099 && $index>0 && v.edit['Add Bank Details?']==='No')||(c.key==='Permanent Address'&&v.edit['Same as Present Address']==='Yes')" placeholder="{{c.key==='Search'?'Search records':'Select or enter value'}}">
+            <datalist ng-if="c.type==='text' && c.options.length" id="choices-{{$index}}"><option ng-repeat="x in c.options" value="{{x}}"></option></datalist>
+            
+          </div>
+        </div>
+        <div ng-if="v.files.length" class="previews" id="entry-preview"><figure ng-repeat="f in v.files"><img ng-if="f.url" ng-src="{{f.url}}" alt=""><figcaption>{{f.name}}</figcaption></figure></div>
+        <div class="buttons filters" ng-if="!v.edit">
+          <button class="kk-btn kk-primary">Apply filters</button>
+          <button type="button" class="kk-btn kk-secondary" ng-click="v.reset();entry.$setPristine()">Reset</button>
+        </div>
+      </section>
+      <section class="panel" ng-if="v.node===4857">
+        <div class="boundary"><h2>Farmland boundary</h2><p>Select a farmland to see its location. Add at least three boundary points.</p>
+          <svg ng-if="v.points.length" viewBox="0 0 200 200" aria-label="Relative boundary sketch"><polygon ng-attr-points="{{v.outline()}}" stroke="#185a3a" stroke-width="3" fill="#41895655"/></svg>
+        </div>
+        </section><section ng-if="v.node===4857" class="panel"><h2>Results</h2><div class="scroll"><table><thead><tr><th>Sl No</th><th>Latitude</th><th>Longitude</th><th>Actions</th></tr></thead>
+          <tbody><tr ng-repeat="p in v.points"><td>{{$index+1}}</td><td>{{p.lat}}</td><td>{{p.lng}}</td><td><button type="button" class="kk-link" ng-click="v.points.splice($index,1)">Remove</button></td></tr></tbody>
+        </table></div><div ng-if="!v.points.length" class="no-rows"><h2>No records to display</h2><p>Choose the required criteria and apply filters to view matching records.</p></div><div class="pager"><span>{{v.points.length}} records</span><span>Rows per page  10　　 ‹　1　›</span></div>
+      </section>
+      <section class="panel" ng-if="v.node===5006 && v.products.length"><h2>Products added</h2>
+        <div ng-repeat="p in v.products">{{p.Product}} · {{p.Quantity}} {{p.Unit}} <button type="button" class="kk-link" ng-click="v.products.splice($index,1)">Remove</button></div>
+      </section>
+      <section ng-if="v.node===8771 && (v.section===1 || v.edit.Assignee)" class="panel"><h2>Assignees added</h2><p>{{v.edit.Assignee||'No assignee selected'}} {{v.edit['Assignee Role']}}</p>
+        <label class="kk-field">User sub tasks<input id="entry-9" ng-model="v.subtask" placeholder="Enter a subtask"></label>
+        <button type="button" class="kk-btn kk-secondary" ng-disabled="!v.subtask" ng-click="v.subtasks.push(v.subtask);v.subtask=''">Add subtask</button>
+        <div ng-repeat="task in v.subtasks track by $index">{{task}} <button class="kk-link" type="button" ng-click="v.subtasks.splice($index,1)">Remove</button></div>
+      </section>
+      <div ng-if="v.edit && (v.node!==7612||v.edit['Bag Tag'])" class="buttons">
+        <button type="button" class="kk-btn kk-secondary" ng-if="v.registration" ng-disabled="!v.hasData(v.edit)" ng-click="v.saveProgress()">Save Progress</button>
+        <button type="button" class="kk-btn kk-secondary" ng-if="v.node===4857" ng-disabled="!v.edit.Farmland" title="Uses your browser location with permission" ng-click="v.locate()">Get Geo Location</button>
+        <button type="button" class="kk-btn kk-secondary" ng-if="v.node===4857" ng-disabled="v.edit['Boundary Latitude']==null || v.edit['Boundary Longitude']==null" ng-click="v.addPoint()">Add Geo Tag</button>
+        <button type="button" class="kk-btn kk-secondary" ng-if="v.node===5006" ng-disabled="!v.productReady()" ng-click="v.addProduct()">Add Product</button>
+        <button class="kk-btn kk-primary" id="submit-entry" ng-disabled="(entry.$invalid && !v.registration) || (v.node===10392&&!v.hasData(v.edit))">{{v.edit.id?'Save changes':v.layout.action}}</button>
+      </div>
+      <p ng-if="v.error" role="alert" class="kk-error">{{v.error}}</p>
+    </form>
+    <section ng-if="v.savedRecords.length" class="panel">
+      <h2>Saved locally</h2>
+      <button class="kk-link" ng-repeat="r in v.savedRecords" ng-click="v.selectRow(r)">{{r.Farmer||r['Role Mapped To']}} · {{r.Farmland||r['User Mapped To']}} · {{r.id}}</button>
+    </section>
+    <div ng-if="v.reports.length" class="stack">
+      <h2>Select a report</h2>
+      <section class="panel report" ng-repeat="r in v.reports">
+        <img ng-if="v.layout.art[r.name]" ng-src="figma/{{v.layout.art[r.name]}}" alt="">
+        <h2><button ng-if="!r.keys.length" class="preview-report" aria-expanded="{{v.report===r}}" ng-click="v.reportSearch(r)">{{r.name}}</button><span ng-if="r.keys.length">{{r.name}}</span></h2>
+        <form ng-if="r.keys.length" ng-submit="v.reportSearch(r)" class="stack">
+          <div class="form-grid"><label class="kk-field" ng-repeat="k in r.keys">{{k}}<input ng-model="r.criteria[k]" placeholder="Select or enter value"></label></div>
+          <button class="kk-btn kk-secondary">Search</button>
+        </form>
+        <p ng-if="!r.keys.length">Report-specific criteria need validation before completing this section.</p>
+        
+        <div class="source" ng-if="v.report===r"><p>{{r.source}} · {{v.results.length}} local source records. Calculated reports require the server.</p>
+          <div class="scroll" ng-if="v.results.length"><table><thead><tr><th ng-repeat="k in v.columns">{{k}}</th></tr></thead>
+            <tbody><tr ng-repeat="row in v.visible"><td ng-repeat="k in v.columns">{{v.display(row[k])}}</td></tr></tbody>
+          </table></div>
+          <kk-pagination ng-if="v.pages>1" page="v.page" total-pages="v.pages" on-change="v.setPage(page)"></kk-pagination><button class="kk-link" ng-if="v.results.length" ng-click="v.export()">Download source CSV</button>
+        </div>
+      </section>
+    </div>
+    <div ng-if="(!v.edit && !v.registration && !v.frame.message && !v.reports.length && !v.profile)||v.searchDone" class="stack">
+      <section class="panel" ng-if="v.table||v.results.length">
+        <h2>Results</h2>
+        <div class="scroll">
+          <table><thead><tr><th ng-repeat="col in v.columns">{{col}}</th></tr></thead>
+            <tbody><tr ng-repeat="row in v.visible" tabindex="0" ng-click="v.selectRow(row)" ng-keydown="$event.key==='Enter' && v.selectRow(row)">
+              <td ng-repeat="col in v.columns" ng-switch="col">
+                <span ng-switch-when="Actions"><button class="kk-link" aria-label="{{a}}" ng-repeat="a in (row.Actions||'View').split(' · ')" ng-click="$event.stopPropagation();v.action(row,a)" ng-keydown="$event.stopPropagation()">{{a}}</button></span>
+                <span ng-switch-default>{{row[col]==null||row[col]===''?'—':v.display(row[col])}}</span>
+              </td>
+            </tr></tbody>
+          </table>
+        </div>
+        <div ng-if="!v.results.length" class="no-rows"><h2>No records to display</h2><p>Choose the required criteria and apply filters to view matching records.</p></div>
+        <div class="pager"><span>{{v.reference?'Showing ':''}}{{v.results.length}} {{v.reference?'reference ':''}}{{v.results.length===1?'record':'records'}}</span><span>Rows per page　10
+          <button aria-label="Previous page" ng-disabled="v.page===1" ng-click="v.setPage(v.page-1)">‹</button>{{v.page}}
+          <button aria-label="Next page" ng-disabled="v.page===v.pages" ng-click="v.setPage(v.page+1)">›</button></span></div>
+      </section>
+      <section class="panel empty" ng-if="!v.table && !v.results.length"><h2>No records to display</h2><p>{{v.layout.empty || 'Select the required filters to find records.'}}</p></section>
+      <button ng-if="v.layout.to" class="kk-btn kk-primary" ng-click="v.visit(v.layout.to)">{{v.layout.action}}</button>
+    </div>
+    <h2 ng-if="v.links.length && !v.frame.message">Related workspaces</h2>
+    <div ng-if="v.links.length" class="admin-card-grid">
+      <section class="panel related" ng-repeat="n in v.links">
+        <img ng-if="v.layout.art[v.destination(n)]" ng-src="figma/{{v.layout.art[v.destination(n)]}}" alt="">
+        <h2>{{v.destination(n)}}</h2><p>{{v.isEntry(n)?'Enter and review details':'Open workspace'}}</p>
+        <button class="kk-btn kk-secondary" aria-label="Open {{v.destination(n)}}" ng-click="v.visit(n)">Open →</button>
+      </section>
+    </div>
+  </div>
+  <kk-confirm-dialog ng-if="v.confirm" title="Confirm local changes" message="{{v.node===4296?'Only the name, village, field officer, organizer and FPO will be saved locally.':v.pending.remove?'Remove this role from the local demo?':'Save sample data in this browser? No files, payments or approvals will be sent to Krishikan.'}}" on-confirm="v.commit()" on-cancel="v.confirm=false"></kk-confirm-dialog>
+</section></section>
+<footer ng-if="v.node!==3505" class="admin-footer"><strong>Krishikan</strong><button class="help" ng-click="v.showHelp=!v.showHelp">Help &amp; support</button></footer>
+<section ng-if="v.showHelp" class="hint">Use sample data only. Changes stay in this browser. Select a workspace or use dashboard search. For access or live records, contact your Krishikan administrator.</section>
+</kk-app-shell>
+<script src="../shared/vendor/angular.min.js"></script>
+<script src="../shared/krishikan-ui.js?v=04b26b9"></script>
+<script src="admin-data.js"></script>
+<script src="module-galleries.js"></script>
+<script src="frames.js"></script>
+<script src="tables.js"></script>
+<script src="frame-layouts.js"></script>
+<script src="access.js?v=fo2"></script>
+<script src="admin-app.js?v=04b26b9"></script>
+<script src="journey.js?v=04b26b9"></script>
+<script src="../field-officer/workspace.js?v=2"></script>
+</body></html>
