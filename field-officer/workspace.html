@@ -1,4 +1,4 @@
-<div class="fo" ng-init="f=$ctrl">
+<div class="fo" ng-class="'fo-'+f.k" ng-init="f=$ctrl">
   <script type="text/ng-template" id="fo-fields">
     <label ng-repeat="a in fields" ng-if="!(obj===f.m&&a.key==='type')" ng-class="{wide:a.type==='textarea'}">{{a.label}}{{required&&!a.optional?' *':''}}
     <select ng-disabled="obj===f.m&&f.locked(a)" ng-if="a.type==='select'" ng-model="obj[a.key]" ng-change="f.changed(a,obj)" ng-options="o[0] as o[1] for o in f.options(a,obj)" ng-required="required&&!a.optional"><option value="">{{required?'Select':'All'}}</option></select>
@@ -7,12 +7,7 @@
     </label>
   </script>
   <div class="fohead">
-    <strong
-      ><svg width="30" height="26" viewBox="0 0 32 28" aria-hidden="true">
-        <path fill="#87ae46" d="M3 19Q2 1 29 2Q26 24 6 22L24 6Z" />
-        <path fill="#245b48" d="M0 27Q9 12 30 12Q13 17 0 27" /></svg
-      >Krishikan</strong
-    ><small>DEMO · Local only</small
+    <strong><img src="assets/krishikan-mark.svg" width="37" height="37" alt="">Krishikan</strong><small>DEMO · Local only</small
     ><button ng-disabled="f.busy||f.pending" ng-click="f.logout()">
       Sign out
     </button>
@@ -816,9 +811,9 @@
         <h2 id="foNotice">{{f.notice}}</h2>
         <p>Saved on this device only. No server acknowledgement.</p>
         <button class="primary" autofocus ng-click="f.notice=''">OK</button
-        ><button aria-label="Close" ng-click="f.notice=''">×</button>
+        ><button aria-label="Close" ng-click="f.notice=''">Close</button>
       </dialog>
       <p role="alert" ng-if="f.error">{{f.error}}</p>
     </main>
   </div>
-</div>
+</div>\n

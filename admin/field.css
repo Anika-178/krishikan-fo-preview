@@ -1,389 +1,79 @@
-.admin-figma:has(.fo) {
-  overflow: auto;
-  height: auto;
-  background: #f6f7ef;
+.admin-figma:has(.fo){height:auto;min-height:100vh;overflow:auto;background:#f6f7f2}
+.fo{--leaf:#385b43;--kk-green:#385b43;--kk-dark:#244431;--kk-soft:#e8efe7;--kk-line:#dce4da;min-height:100vh;background:#f6f7f2;color:#26372b;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+.fo *{box-sizing:border-box;min-width:0}
+.fo .fohead,.fo .row,.fo .line,.fo nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fo .fohead{position:sticky;top:0;z-index:90;min-height:62px;padding:8px clamp(14px,5vw,72px);background:#fff;border-bottom:1px solid #dce4da}
+.fo .fohead strong{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:.025em;color:#385b43}
+.fo .fohead strong img{width:38px;height:38px;object-fit:contain}
+.fo .fohead small{margin-left:auto;color:#526758;font-weight:650;letter-spacing:.04em}
+.fo .fowrap{display:grid;grid-template-columns:192px minmax(0,1fr);max-width:1240px;gap:28px;margin:auto;padding:22px 3% 100px}
+.fo main{display:block;width:auto;min-width:0;margin:0;padding:0;overflow:visible;background:transparent}
+.fo nav{position:sticky;top:78px;align-self:start;flex-direction:column;align-items:stretch;gap:5px}
+.fo button{display:inline-flex;min-width:84px;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border:1px solid #d4ded3;border-radius:9px;background:#fff;color:#365b42;font:600 14px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;white-space:normal;cursor:pointer;transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+.fo button.primary{border-color:#385b43;background:#385b43;color:#fff}
+.fo button:hover,.fo button.selected,.fo nav button.selected{border-color:#8ca48c;background:#e8efe6;color:#284a34}
+.fo button.primary:hover{border-color:#2f4e39;background:#2f4e39;color:#fff}
+.fo button:active{transform:translateY(1px)}
+.fo button:focus-visible,.fo :focus-visible{outline:3px solid #416da0;outline-offset:2px}
+.fo button:disabled,.fo :disabled{opacity:.62;cursor:not-allowed}
+.fo nav button{width:100%;min-height:46px;justify-content:flex-start;padding:9px 12px;background:transparent}
+.fo nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.fo h1,.fo h2,.fo h3,.fo p{color:inherit;line-height:1.4}
+.fo h1{flex:1;margin:0;color:#31553b;font:normal 32px/1.2 Georgia,serif;letter-spacing:-.025em}
+.fo h2{font-size:19px;color:#2d4935;letter-spacing:-.012em}
+.fo article,.fo .record,.fo .metrics button{margin:16px 0;padding:20px;border:1px solid #dfe5dc;border-radius:14px;background:#fff;box-shadow:0 1px 4px #183e3110;text-align:left}
+.fo .grid,.fo .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fo .grid article,.fo .record,.fo .metrics button{margin:0}
+.fo .metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px}
+.fo .metrics button{min-height:98px;color:#405a45}
+.fo .metrics b{display:block;color:#2e593d;font-size:27px}
+.fo .banner{min-height:148px;margin:18px 0;padding:27px 5%;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;overflow:hidden;border-radius:14px;background:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_10528_imgFieldOfficerInspectingCrops.png') center 42%/cover;color:#fff}
+.fo .banner b{font-size:23px}.fo .banner span{color:#fff}
+.fo .record{display:flex;width:100%;min-height:104px;flex-direction:column;align-items:stretch;justify-content:center;gap:9px}
+.fo small,.fo label{display:block;font-size:13px;color:#526758}
+.fo label{margin:8px 0;font-weight:600;line-height:1.45}
+.fo input:not([type=checkbox]):not([type=radio]),.fo select,.fo textarea{display:block;width:100%;max-width:100%;min-height:44px;margin-top:6px;padding:10px;border:1px solid #cbd8ca;border-radius:9px;background:#fff;color:#24392b;font:450 16px/1.35 system-ui,sans-serif}
+.fo textarea{min-height:105px;resize:vertical}
+.fo input:focus,.fo select:focus,.fo textarea:focus{border-color:#557a5c;box-shadow:0 0 0 3px #385b4318}
+.fo input[type=file]{max-width:100%}
+.fo .row{margin:10px 0}.fo .row>input[type=search]{flex:1;min-width:120px}
+.fo .wide{grid-column:1/-1}
+.fo figure{max-width:100%;margin:12px 0;overflow:hidden}
+.fo figure img,.fo article img,.fo img{display:block;width:auto;max-width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:10px}
+.fo .grid figure{min-width:0}
+.fo [role=status],.fo .success{margin:12px 0;padding:12px;border:1px solid #cedfcf;border-radius:10px;background:#e8f1e7;color:#254d33}
+.fo [role=alert]{position:sticky;bottom:82px;z-index:3;margin:12px 0;padding:12px;border:1px solid #e8c8bc;border-radius:10px;background:#fce5dc;color:#792d24}
+.fo .practice{margin:14px 0;padding:16px;border:1px solid #dfe5dc;border-radius:12px;background:#fff}
+.fo .practice h3{margin-top:0;color:#34563b}
+.fo .insights span{padding:12px;border:1px solid #e1e9df;border-radius:10px;background:#f3f7ef}
+.fo .insights b{display:block;color:#2e593d;font-size:21px}
+.fo fieldset{min-width:0;border:1px solid var(--kk-line);border-radius:10px}
+.fo input[type=radio],.fo input[type=checkbox]{width:auto;min-height:auto;vertical-align:middle}
+.fo table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px}
+.fo th,.fo td{padding:8px;border-bottom:1px solid var(--kk-line);text-align:left;overflow-wrap:anywhere}
+.fo dialog{width:min(90vw,410px);padding:28px;border:0;border-radius:16px;color:var(--leaf);text-align:center;box-shadow:0 18px 60px #122b1b40}
+.fo dialog::backdrop{background:#143c2eb8}.fo dialog button{min-width:88px;margin:5px}
+.fo h1:focus{outline:none}
+@media(max-width:850px){.fo .fowrap{display:block;padding:12px 4% 104px}.fo nav{position:fixed;inset:auto 0 0;z-index:100;flex-direction:row;gap:0;padding:6px 2% calc(6px + env(safe-area-inset-bottom));border-top:1px solid #dce4da;background:#fff;box-shadow:0 -3px 12px #183e3110}.fo nav button{width:auto;min-width:0;min-height:52px;flex:1;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;border:1px solid transparent;border-radius:10px;font-size:11px}.fo .desktop{display:none}.fo .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.fo .record{min-height:94px}}
+@media(max-width:600px){.fo .fohead{padding:8px 4%}.fo .fohead strong{font-size:18px}.fo article{padding:15px}.fo h1{font-size:27px}.fo .banner{min-height:122px}.fo .row>button{flex:0 1 auto}.fo .practice{padding:12px}}
+@media(prefers-reduced-motion:reduce){.fo *, .fo *::before,.fo *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media(max-width:600px){
+ .fo .grid{grid-template-columns:minmax(0,1fr)}
+ .fo .metrics,.fo .insights{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fo .metrics button{min-height:82px;padding:12px}
+ .fo .metrics b{font-size:24px}
+ .fo .record{min-height:90px}
+ .fo .row{align-items:stretch}
+ .fo .row>button{min-width:74px}
+ .fo .practice .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.fo {
-  min-height: 100vh;
-  color: #20342a;
-  background: #f6f7ef;
-  font:
-    15px/1.5 system-ui,
-    sans-serif;
-  overflow-wrap: anywhere;
-  --leaf: var(--kk-green);
-}
-.fo * {
-  box-sizing: border-box;
-  min-width: 0;
-}
-.fo .fohead,
-.fo .row,
-.fo .line,
-.fo nav,
-.fohead strong {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.fo .fohead {
-  padding: 14px 5%;
-  background: white;
-  border-bottom: 1px solid #dde5d9;
-}
-.fohead strong {
-  font-size: 23px;
-  color: var(--leaf);
-}
-.fo .fowrap {
-  display: grid;
-  grid-template-columns: 192px minmax(0, 1fr);
-  max-width: 1220px;
-  margin: auto;
-  gap: 32px;
-  padding: 28px 3% 100px;
-}
-.fo main {
-  display: block;
-  padding: 0;
-  margin: 0;
-  width: auto;
-  background: none;
-  height: auto;
-  overflow: visible;
-}
-.fo nav {
-  position: sticky;
-  top: 20px;
-  align-self: start;
-  flex-direction: column;
-  align-items: stretch;
-}
-.fo button,
-.fo input,
-.fo select,
-.fo textarea {
-  background: #f3f6ef;
-  color: var(--leaf);
-  font: inherit;
-  font-weight: 600;
-  padding: 11px 16px;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  cursor: pointer;
-  min-height: 44px;
-  white-space: normal;
-}
-.fo button:hover,
-.fo button.selected {
-  background: #dfeddc;
-  border-color: #8bad89;
-}
-.fo button:focus-visible,
-.fo :focus-visible {
-  outline: 3px solid #4784b7;
-  outline-offset: 2px;
-}
-.fo nav button {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  background: transparent;
-  text-align: left;
-}
-.fo nav svg {
-  width: 21px;
-  height: 21px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linejoin: round;
-}
-.fo button.primary {
-  background: var(--leaf);
-  color: white;
-}
-.fo button.primary:hover {
-  background: #173e30;
-}
-.fo h1,
-.fo h2,
-.fo h3,
-.fo p {
-  margin: 0 0 12px;
-  color: inherit;
-  line-height: 1.35;
-}
-.fo h1 {
-  font:
-    normal 34px Georgia,
-    serif;
-  color: var(--leaf);
-  flex: 1;
-  margin: 0;
-}
-.fo h2 {
-  font-size: 19px;
-  font-weight: 600;
-}
-.fo h3 {
-  font-size: 25px;
-}
-.fo .banner {
-  background:
-    linear-gradient(90deg, #0c321eed, transparent),
-    url("../admin/assets/238_10528_imgFieldOfficerInspectingCrops.png") center
-      45% / cover;
-  border-radius: 16px;
-  color: white;
-  padding: 36px 5%;
-  margin: 18px 0;
-}
-.fo .banner b {
-  display: block;
-  font-size: 24px;
-}
-.fo article,
-.fo .record,
-.fo .metrics button {
-  background: white;
-  border: 1px solid #dfe6db;
-  border-radius: 14px;
-  padding: 22px;
-  margin: 16px 0;
-  box-shadow: 0 2px 5px #14372606;
-  text-align: left;
-}
-.fo .grid,
-.fo .metrics {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-.fo .grid article,
-.fo .record,
-.fo .metrics button {
-  margin: 0;
-}
-.fo .metrics {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-bottom: 16px;
-}
-.fo .metrics button {
-  font-size: 13px;
-}
-.fo .metrics b {
-  display: block;
-  font-size: 29px;
-}
-.fo .line {
-  width: 100%;
-  margin: 6px 0;
-}
-.fo small,
-.fo label {
-  display: block;
-  font-size: 13px;
-  color: #526758;
-}
-.fo label {
-  margin: 8px 0;
-  font-weight: 600;
-}
-.fo input:not([type="checkbox"]),
-.fo select,
-.fo textarea {
-  width: 100%;
-  background: #fafbf7;
-  border-color: #cbd8ca;
-  font-size: 16px;
-  font-weight: 400;
-  margin-top: 6px;
-  cursor: auto;
-  padding: 10px;
-}
-.fo .row input {
-  flex: 1;
-  min-width: 130px;
-}
-.fo .row {
-  margin: 10px 0;
-}
-.fo textarea {
-  min-height: 105px;
-}
-.fo .wide {
-  grid-column: 1/-1;
-}
-.fo figure {
-  margin: 12px 0;
-}
-.fo img {
-  max-width: 100%;
-  max-height: 300px;
-  border-radius: 10px;
-}
-.fo [role="alert"],
-.fo .success {
-  background: #e1efda;
-  padding: 14px;
-  border-radius: 10px;
-  margin: 12px 0;
-}
-.fo [role="alert"] {
-  background: #fce5dc;
-  color: #922c20;
-}
-@media (max-width: 850px) {
-  .fo .fowrap {
-    display: block;
-    padding: 10px 4% 110px;
-  }
-  .fo nav {
-    position: fixed;
-    inset: auto 0 0;
-    background: white;
-    border-top: 1px solid #dde5d9;
-    flex-direction: row;
-    gap: 0;
-    z-index: 100;
-    padding: 6px 1% calc(6px + env(safe-area-inset-bottom));
-  }
-  .fo nav button {
-    flex: 1;
-    flex-direction: column;
-    font-size: 11px;
-    gap: 3px;
-    padding: 6px 0;
-    justify-content: center;
-  }
-  .fo nav .desktop {
-    display: none;
-  }
-  .fo .metrics {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-@media (max-width: 600px) {
-  .fo .grid {
-    grid-template-columns: 1fr;
-  }
-  .fo .fohead {
-    padding: 10px 4%;
-    gap: 4px;
-  }
-  .fohead strong {
-    font-size: 18px;
-    gap: 3px;
-  }
-  .fo .fohead small {
-    font-size: 10px;
-  }
-  .fo button {
-    padding: 9px 10px;
-    font-size: 14px;
-  }
-  .fo .metrics button,
-  .fo article,
-  .fo .record {
-    padding: 14px;
-  }
-  .fo h1 {
-    font-size: 27px;
-  }
-  .fo .banner {
-    padding: 22px 15px;
-  }
-  .fo .banner b {
-    font-size: 19px;
-  }
-  .fo .banner span {
-    font-size: 13px;
-  }
-}
-
-field-workspace:empty::before {
-  content: "Loading field workspace…";
-  display: block;
-  padding: 2rem;
-  color: var(--kk-green);
-}
-.fo .record {
-  width: 100%;
-}
-.fo .practice,
-.fo h3 {
-  margin-top: 1.2rem;
-}
-.fo .practice {
-  padding-top: 12px;
-  border-top: 1px solid var(--kk-line);
-}
-.fo .practice h3,
-.fo article h3 {
-  font-size: 18px;
-}
-.fo .insights span {
-  background: #f3f7ef;
-  border-radius: 10px;
-  padding: 12px;
-}
-.fo .insights b {
-  display: block;
-  color: var(--leaf);
-  font-size: 21px;
-}
-.fo fieldset {
-  border: 1px solid var(--kk-line);
-  border-radius: 10px;
-}
-.fo input[type="radio"] {
-  width: auto;
-  min-height: auto;
-  vertical-align: middle;
-}
-.fo table {
-  width: 100%;
-  table-layout: fixed;
-  font-size: 13px;
-  border-collapse: collapse;
-}
-.fo th,
-.fo td {
-  padding: 6px;
-  border-bottom: 1px solid var(--kk-line);
-  text-align: left;
-}
-.fo td:nth-child(2),
-.fo th:nth-child(2) {
-  width: 38%;
-}
-.fo dialog {
-  border: 0;
-  border-radius: 16px;
-  width: min(90vw, 410px);
-  color: var(--leaf);
-  padding: 28px;
-  text-align: center;
-}
-.fo dialog::backdrop {
-  background: #143c2eb8;
-}
-.fo :disabled {
-  opacity: 0.68;
-  cursor: not-allowed;
-}
-.fo [role="alert"] {
-  position: sticky;
-  bottom: 85px;
-  z-index: 3;
-}
-.fo h1:focus {
-  outline: none;
-}
-.fo input:invalid:focus,
-.fo textarea:invalid:focus {
-  border-color: #ab332b;
-}
+.fo-farmers .banner{background-image:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_2458_imgFarmerDirectory.png')}
+.fo-cycles .banner{background-image:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_3123_imgCropCycleSeasons.png')}
+.fo-visits .banner{background-image:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_10528_imgFieldOfficerPhoto.png')}
+.fo-reports .banner{background-image:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_2904_imgFieldReports.png')}
+.fo-pop .banner{background-image:linear-gradient(0deg,#153b2ee8,#153b2e21 76%),url('../admin/assets/238_10528_imgAgronomistInspectingCropLeaves.png')}\n.fo nav svg path{fill:none!important;stroke:currentColor!important;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fo .row>button,.fo form>.row>button{flex:0 0 auto}
+.fo .record small{line-height:1.4}
+.fo .grid>article{min-width:0}
+.fo .metrics button{justify-content:space-between}
+.fo .fohead strong img{flex:none}
