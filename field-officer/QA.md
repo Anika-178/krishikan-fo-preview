@@ -4,7 +4,17 @@
 
 This pass refined the existing AngularJS Field Officer workspace inside the shared Admin login shell. It used synthetic browser-local records and the existing Krishikan assets. The generated logo mark was removed; the source logo image already used by Admin, `admin/assets/imgImage4.png`, is reused for the login and FO header/sidebar. The embedded Admin Workspace tagline is outside the visible logo crop; the role label is rendered as FO text below/alongside the asset.
 
-Approved local agricultural photography from the shared Admin assets is used in the FO hero, dashboard metric cards, module cards and crop thumbnails. No new or externally hosted image assets were added.
+Local agricultural photography from the shared Admin assets is used in the FO hero, dashboard metric cards, module cards and crop thumbnails. The card refinement also copies the existing Farmer app's paddy field image into the preview. No runtime requests to external image hosts were added.
+
+## Module card refinement
+
+The visit, report, farmer, crop-cycle and POP lists now use text on the left and a rounded image on the right. Visit and report status colors follow their status. Report actions sit inside each card. Farmer cards show uploaded profile photos when present and a labelled demo avatar otherwise. Report detail captions distinguish demo photos from uploaded field photographs.
+
+Chilli uses the existing Krishikan case study image and paddy uses the Farmer app image. Cotton and turmeric use general field illustrations because the available assets do not establish the crop identity. These are labelled accordingly.
+
+The final public build was tested with Chromium. The smoke workflow passed, all 188 regression checks passed with no reported browser errors, and 40 responsive checks passed across eight routes at 320, 390, 768, 1280 and 1366 px. The responsive checks covered overflow, image loading and equal card heights. Desktop and mobile screenshots of the five affected lists were captured and inspected in `fo-card-public-screenshots` under the Codex visualization workspace.
+
+The source implementation was published through `65ee163` and the Pages application through `3edb05a`. PR #1's Git head was verified to match the source branch. The Admin workflow and logo were unchanged by this refinement.
 
 ## Test results
 
