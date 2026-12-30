@@ -244,8 +244,8 @@
                 </span>
               </span>
               <span class="fo-record-media" ng-if="f.k!=='farmers'||!f.profilePhoto(x)">
-                <img ng-src="{{f.k==='farmers'?f.cropPhoto(f.related(x)[0]):f.cropPhoto(x)}}" alt="Illustrative {{f.cropName(f.k==='farmers'?f.related(x)[0]:x)}} crop thumbnail" />
-                <span class="fo-image-tag">Illustrative crop</span>
+                <img ng-src="{{f.k==='farmers'?f.cropPhoto(f.related(x)[0]):f.cropPhoto(x)}}" alt="{{f.hasCropPhoto(f.k==='farmers'?f.related(x)[0]:x)?'Illustrative '+f.cropName(f.k==='farmers'?f.related(x)[0]:x)+' crop':'General agricultural field illustration'}}" />
+                <span class="fo-image-tag">{{f.hasCropPhoto(f.k==='farmers'?f.related(x)[0]:x)?'Illustrative crop':'Field illustration'}}</span>
               </span>
               <span class="fo-record-media fo-profile-photo-media" ng-if="f.k==='farmers'&&f.profilePhoto(x)">
                 <img ng-src="{{f.profilePhoto(x)}}" alt="Uploaded profile photograph for {{f.label(x)}}" />

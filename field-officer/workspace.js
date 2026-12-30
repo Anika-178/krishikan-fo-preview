@@ -422,12 +422,13 @@
       f.cropPhoto = (x) => {
         const images = {
           Chilli: "../admin/india/pods.jpg",
-          Cotton: "../admin/india/rows.jpg",
+          Cotton: "../admin/india/49.jpeg",
           Paddy: "../admin/assets/fo-paddy-illustration.jpg",
-          Turmeric: "../admin/india/vegetable.jpg",
+          Turmeric: "../admin/assets/238_10528_imgCropPhoto.png",
         };
-        return images[f.cropName(x)] || images.Chilli;
+        return images[f.cropName(x)] || images.Turmeric;
       };
+      f.hasCropPhoto = (x) => ["Chilli", "Paddy"].includes(f.cropName(x));
       f.cropName = (x) => x?.crop || f.cycle(x)?.crop || x?.name || "Chilli";
       f.profilePhoto = (x) => x?.images?.find((pic) => pic.url && !pic.pdf)?.url || "";
       f.statusTone = (x) => {
